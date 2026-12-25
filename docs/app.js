@@ -149,6 +149,7 @@ async function loadInitialData() {
   renderPresets();
   renderRuleCatalog("ALL");
   renderExperimentsTab();
+  renderMiningTab("");
 
   if (state.presets.length > 0) {
     selectPreset(state.presets[0].id, true);
@@ -553,6 +554,36 @@ function renderExperimentsTab() {
   }
 }
 
+/* ==================== TAB 4: GITHUB MINING STUDY ==================== */
+function renderMiningTab(query = "") {
+  const repos = state.experiments?.mining?.v1_1?.repositories || [];
+  const tbody = $("miningRepoTable")?.querySelector("tbody");
+  if (!tbody) return;
+  const q = query.trim().toLowerCase();
+  const filtered = q ? repos.filter((r) => r.full_name.toLowerCase().includes(q)) : repos;
+  tbody.innerHTML = filtered
+    .map((r, idx) => {
+      const era = r.created_year >= 2023 ? "2023–26" : `≤2022 (${r.created_year})`;
+      const badgeCls = r.ci_gate_status === "PASS" ? "gate-PASS" : "gate-FAIL";
+      return `<tr>
+        <td style="font-family:var(--mono);color:var(--muted);">${idx + 1}</td>
+        <td><a href="${escapeHtml(r.html_url)}" target="_blank" rel="noopener" style="font-weight:700;color:var(--indigo);text-decoration:none;">${escapeHtml(r.full_name)}</a></td>
+        <td style="font-family:var(--mono);">★${Number(r.stars).toLocaleString()}</td>
+        <td style="font-family:var(--mono);font-size:11px;">${era}</td>
+        <td style="font-family:var(--mono);">${r.py_files}</td>
+        <td style="font-family:var(--mono);">${Number(r.total_loc).toLocaleString()}</td>
+        <td style="font-family:var(--mono);font-weight:800;">${r.total_findings}</td>
+        <td style="font-family:var(--mono);">${Number(r.findings_per_kloc).toFixed(2)}</td>
+        <td style="font-family:var(--mono);color:var(--crimson);font-weight:700;">${r.critical}</td>
+        <td style="font-family:var(--mono);color:var(--amber);font-weight:700;">${r.high}</td>
+        <td style="font-family:var(--mono);color:var(--indigo);">${r.medium}</td>
+        <td style="font-family:var(--mono);color:var(--teal);">${r.low}</td>
+        <td><span class="gate-pill ${badgeCls}" style="font-size:10px;padding:2px 7px;">${r.ci_gate_status}</span></td>
+      </tr>`;
+    })
+    .join("");
+}
+
 /* ==================== TAB 4: 12-RULE TAXONOMY ==================== */
 function renderRuleCatalog(filterPillar) {
   const pillars = ["ALL", ...new Set(state.rules.map((r) => r.pillar))];
@@ -695,7 +726,8 @@ function wireEvents() {
   });
   $("runOracleBtn").addEventListener("click", runOracleDemo);
 
-  // Figure lightbox
+  // Figure lightbox & mining table search
+  $("miningSearchInput")?.addEventListener("input", (e) => renderMiningTab(e.target.value));
   document.querySelectorAll("[data-lightbox]").forEach((img) => {
     img.addEventListener("click", () => {
       $("lightboxImg").src = img.src;

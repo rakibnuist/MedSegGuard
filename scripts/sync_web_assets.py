@@ -58,8 +58,19 @@ def main() -> None:
     gpu = json.loads((RESULTS_DIR / "clinical_gpu_experiments.json").read_text()) if (RESULTS_DIR / "clinical_gpu_experiments.json").exists() else {}
     if isinstance(gpu.get("wild_codebase_audit"), dict) and "target" in gpu["wild_codebase_audit"]:
         gpu["wild_codebase_audit"]["target"] = "medical-seg-nas-repo/scripts (45 Python files)"
+    mining_v11 = json.loads((RESULTS_DIR / "github_mining_study_v1_1.json").read_text()) if (RESULTS_DIR / "github_mining_study_v1_1.json").exists() else {}
+    mining_v10 = json.loads((RESULTS_DIR / "github_mining_study_v1_0.json").read_text()) if (RESULTS_DIR / "github_mining_study_v1_0.json").exists() else {}
+    audit_v10 = json.loads((RESULTS_DIR / "wild_fp_audit_labeled_v1_0.json").read_text()) if (RESULTS_DIR / "wild_fp_audit_labeled_v1_0.json").exists() else {}
+    audit_v11 = json.loads((RESULTS_DIR / "wild_fp_audit_labeled_v1_1.json").read_text()) if (RESULTS_DIR / "wild_fp_audit_labeled_v1_1.json").exists() else {}
+    mining_bundle = {
+        "v1_1": mining_v11,
+        "v1_0_summary": mining_v10.get("corpus_summary", {}),
+        "audit_v1_0": {k: v for k, v in audit_v10.items() if k != "labeled_samples"},
+        "audit_v1_1": {k: v for k, v in audit_v11.items() if k != "labeled_samples"},
+        "highlighted_tp_samples": [s for s in audit_v11.get("labeled_samples", []) if s.get("manual_label") == "TP"][:24],
+    }
     (DATA_DST / "experiments.json").write_text(
-        json.dumps({"benchmark": bench, "clinical_gpu": gpu}, indent=2), encoding="utf-8"
+        json.dumps({"benchmark": bench, "clinical_gpu": gpu, "mining": mining_bundle}, indent=2), encoding="utf-8"
     )
 
     # 5. Copy 300-DPI figures and 10-page IEEE report PDF

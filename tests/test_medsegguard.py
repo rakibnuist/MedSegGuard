@@ -344,5 +344,72 @@ class TestLiveStudioHTTPServer(unittest.TestCase):
             self.assertEqual(data["total_checks"], 5)
 
 
+class TestWildEmpiricalHardeningV1_1(unittest.TestCase):
+    """Regression tests for the 6 real-world false-positive idioms discovered in MedSegMine-50."""
+
+    def test_fp1_embedding_from_pretrained_is_local_tensor(self):
+        src = "import torch.nn as nn\nemb_layer = nn.Embedding.from_pretrained(emb_tensor)\n"
+        self.assertNotIn("MSG-10", {f.rule_id for f in analyze_source(src, mode="full")})
+
+    def test_fp2_loss_module_forward_differentiable_sum(self):
+        src = """
+import torch.nn as nn
+class DiceLoss(nn.Module):
+    def forward(self, inputs, target):
+        loss = 0.0
+        for i in range(self.n_classes):
+            dice = self._dice_loss(inputs[:, i], target[:, i])
+            loss += dice * self.weight[i]
+        return loss / self.n_classes
+"""
+        self.assertNotIn("MSG-11", {f.rule_id for f in analyze_source(src, mode="full")})
+
+    def test_fp3_sam_continuous_logit_upsampling_and_rebinarization(self):
+        src = """
+import torch.nn as nn, torch.nn.functional as F
+class SamModel(nn.Module):
+    def postprocess_masks(self, masks, orig_size):
+        return F.interpolate(masks, size=orig_size, mode="bilinear", align_corners=False)
+def eval_mask(mask_tensor, h, w):
+    return F.interpolate(mask_tensor, size=(h, w), mode="bilinear") > 0.5
+"""
+        self.assertNotIn("MSG-07", {f.rule_id for f in analyze_source(src, "sam.py", mode="full")})
+
+    def test_fp4_epoch_averaging_and_zero_guarded_dice(self):
+        src = """
+def eval_metrics(running_dice, val_loader, mask_gt, mask_pred):
+    epoch_dice = running_dice / len(val_loader)
+    volume_sum = mask_gt.sum() + mask_pred.sum()
+    if volume_sum == 0:
+        return 1.0
+    return 2 * (mask_gt & mask_pred).sum() / volume_sum
+"""
+        self.assertNotIn("MSG-06", {f.rule_id for f in analyze_source(src, mode="full")})
+
+    def test_fp5_private_eval_helper_smoke_test_and_monai_eval_mode(self):
+        src = """
+import torch
+class Predictor:
+    def _mirror_predict(self, x):
+        return self.network(x)
+def test_enc_dec():
+    model = build_net()
+    print(model(torch.rand(1, 1, 32, 32)).shape)
+def validate_monai(model, loader):
+    with eval_mode(model), torch.no_grad():
+        for x, y in loader:
+            out = model(x)
+"""
+        self.assertNotIn("MSG-05", {f.rule_id for f in analyze_source(src, mode="full")})
+
+    def test_fp6_library_trainer_class_module_skips_msg08(self):
+        src = """
+class nnUNetTrainer:
+    def train_step(self, loss):
+        loss.backward()
+"""
+        self.assertNotIn("MSG-08", {f.rule_id for f in analyze_source(src, "nnUNetTrainer.py", mode="full")})
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

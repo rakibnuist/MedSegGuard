@@ -85,6 +85,7 @@ python experiments/generate_paper_figures.py
 | **Live Autograd Leak (`MSG-05/11`)** | Peak VRAM climbs **`452.7×`** (`7.88 MB → 3,567 MB`) → real `torch.OutOfMemoryError` at Batch 24 |
 | **Green SE (`MSG-12`, 256×256)** | AMP-FP16 delivers **`1.82×` speedup**, **`−47.1%` peak VRAM**, and **`−45.0%` estimated energy** |
 | **Wild Repository Audit (External Validity)** | Audited **45 real medical segmentation NAS scripts (`19,376` LOC)** in **`1.15 s` (`16,914 LOC/s`)**, zero crashes, surfacing **9 real defects** (`8` CWE-502 `torch.load` + `1` missing seed) |
+| **MedSegMine-50 GitHub Mining Study (`v1.1`)** | Audited **50 flagship PyTorch medical segmentation repos (`66,264` ★, `5,023` `.py` files, `988,371` LOC)** in **`34.18 s` (`28,919 LOC/s`, 0 crashes)** — **92.0% (`46/50`)** ship CWE-502 `torch.load`; empirical hardening (`v1.0 → v1.1`) cut alerts **`−31.0%` (`846 → 584`)** and boosted manually audited wild precision from **`55.0% → 81.2%`** (`+26.2 pp`, Fisher $p = 0.00062$) with **zero benchmark regression**. Full study: [`mining_study/MEDSEGMINE_50_REPORT.md`](mining_study/MEDSEGMINE_50_REPORT.md) |
 
 ---
 

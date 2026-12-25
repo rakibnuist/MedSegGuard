@@ -17,7 +17,7 @@
       "f1": 0.6346,
       "mcc": 0.5471,
       "fpr": 0.1378,
-      "latency_ms_per_file": 0.259,
+      "latency_ms_per_file": 0.271,
       "clean_control_fp_files": 24,
       "clean_control_total": 24,
       "per_pillar": {
@@ -211,7 +211,7 @@
       "f1": 0.2745,
       "mcc": 0.3658,
       "fpr": 0.0,
-      "latency_ms_per_file": 1.581,
+      "latency_ms_per_file": 1.898,
       "clean_control_fp_files": 0,
       "clean_control_total": 24,
       "per_pillar": {
@@ -405,7 +405,7 @@
       "f1": 0.8354,
       "mcc": 0.8111,
       "fpr": 0.0102,
-      "latency_ms_per_file": 1.857,
+      "latency_ms_per_file": 2.208,
       "clean_control_fp_files": 6,
       "clean_control_total": 24,
       "per_pillar": {
@@ -599,7 +599,7 @@
       "f1": 0.9885,
       "mcc": 0.9861,
       "fpr": 0.0,
-      "latency_ms_per_file": 1.703,
+      "latency_ms_per_file": 2.012,
       "clean_control_fp_files": 0,
       "clean_control_total": 24,
       "per_pillar": {

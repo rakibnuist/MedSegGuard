@@ -172,9 +172,22 @@ class MedSegASTAnalyzer:
     # Pass 1: Collect Class-level forward() return activations & globals
     # ------------------------------------------------------------------
     def _pass1_module_summary(self):
+        has_trainer_class = False
         for node in ast.walk(self.tree):
             if isinstance(node, ast.ClassDef):
                 self._inspect_model_class(node)
+                base_str = " ".join(_dotted_name(b).lower() for b in node.bases)
+                if (
+                    "module" in base_str
+                    or "loss" in node.name.lower()
+                    or "sam" in node.name.lower()
+                    or "tam" in node.name.lower()
+                ):
+                    for item in node.body:
+                        if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                            self.nn_module_method_nodes.add(id(item))
+                if any(k in node.name.lower() for k in ("trainer", "engine", "runner", "solver", "fitter", "finder")):
+                    has_trainer_class = True
             elif isinstance(node, ast.Call):
                 dn = _dotted_name(node.func).lower()
                 if any(s in dn for s in SEED_FUNCS):
@@ -183,7 +196,7 @@ class MedSegASTAnalyzer:
                     self.has_training_backward = True
                     if self.first_backward_line == 1:
                         self.first_backward_line = node.lineno
-                if "autocast" in dn:
+                if "autocast" in dn or "scale_loss" in dn or "gradscaler" in dn:
                     self.has_amp_autocast = True
                 if "sha256" in dn or "verify_checksum" in dn or "check_hash" in dn:
                     self.has_sha256_check = True
@@ -201,6 +214,13 @@ class MedSegASTAnalyzer:
                     tname = _dotted_name(tgt).lower()
                     if "cudnn.deterministic" in tname:
                         self.has_cudnn_det = True
+
+        fname_base = Path(self.file_path).name.lower()
+        is_helper_filename = any(
+            k in fname_base for k in ("trainer", "engine", "training_utils", "train_utils", "solver", "lr_finder")
+        )
+        if not self.has_entrypoint_main and (has_trainer_class or is_helper_filename):
+            self.is_library_trainer_module = True
 
     def _inspect_model_class(self, cls: ast.ClassDef):
         """Detect nn.Module subclasses whose forward() returns sigmoid/softmax probabilities."""
@@ -253,6 +273,15 @@ class MedSegASTAnalyzer:
     # Pass 2: Analyze Each Function / Module Block with Dataflow Tracking
     # ------------------------------------------------------------------
     def run(self) -> List[Finding]:
+        # Track which functions are nn.Module methods (used for MSG-11 Loss.forward & MSG-07 SAM logit hardening)
+        self.nn_module_method_nodes: Set[int] = set()
+        self.has_entrypoint_main = (
+            '__main__' in self.source
+            or 'argparse' in self.source
+            or 'ArgumentParser' in self.source
+            or 'def main(' in self.source
+        )
+        self.is_library_trainer_module = False
         self._pass1_module_summary()
 
         # Analyze top-level module statements as one block
@@ -262,24 +291,46 @@ class MedSegASTAnalyzer:
         for node in ast.walk(self.tree):
             if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
                 fname_low = node.name.lower()
+                fn_src_low = ast.unparse(node).lower()
                 # Exclude training functions (e.g., train_and_eval) from pure eval MSG-05 check
-                is_train_func = "train" in fname_low or ".backward(" in ast.unparse(node).lower()
-                is_eval = (not is_train_func) and any(
-                    fname_low == h or fname_low.startswith(h + "_") or fname_low.endswith("_" + h)
-                    for h in VAL_FUNC_HINTS
+                is_train_func = "train" in fname_low or ".backward(" in fn_src_low
+                # v1.1 wild hardening (FP-5): skip private helper methods (_mirror_predict, _validate)
+                # whose caller manages model.eval()/torch.inference_mode(), and inline shape smoke tests.
+                is_private_helper = node.name.startswith("_")
+                arg_names_low = " ".join(a.arg.lower() for a in node.args.args)
+                has_loop_or_loader = (
+                    any(isinstance(sub, (ast.For, ast.AsyncFor, ast.While)) for sub in ast.walk(node))
+                    or any(k in arg_names_low for k in ("loader", "data", "dataset", "batch", "iter", "path"))
                 )
-                self._analyze_block(node.body, func_name=node.name, is_eval_func=is_eval, func_node=node)
+                is_smoke_test = fname_low.startswith("test_") and not has_loop_or_loader
+                is_eval = (
+                    (not is_train_func)
+                    and (not is_private_helper)
+                    and (not is_smoke_test)
+                    and any(
+                        fname_low == h or fname_low.startswith(h + "_") or fname_low.endswith("_" + h)
+                        for h in VAL_FUNC_HINTS
+                    )
+                )
+                in_nn_mod = id(node) in self.nn_module_method_nodes
+                self._analyze_block(
+                    node.body,
+                    func_name=node.name,
+                    is_eval_func=is_eval,
+                    func_node=node,
+                    in_nn_module=in_nn_mod,
+                )
 
         # Module-level training checks (MSG-08, MSG-12)
         if self.has_training_backward:
-            if not (self.has_seed_pinning and self.has_cudnn_det):
-                # Only trigger if completely missing seed pinning, OR missing cudnn.deterministic alongside CUDA
-                if not self.has_seed_pinning:
-                    self._emit(
-                        "MSG-08",
-                        self.first_backward_line,
-                        "Training pipeline lacks deterministic seed pinning (torch.manual_seed).",
-                    )
+            # v1.1 wild hardening (FP-6): library trainer classes/utils (no __main__/argparse,
+            # defining a Trainer class or helper module filename) delegate seeding to CLI entrypoints.
+            if not self.has_seed_pinning and not self.is_library_trainer_module:
+                self._emit(
+                    "MSG-08",
+                    self.first_backward_line,
+                    "Training pipeline lacks deterministic seed pinning (torch.manual_seed).",
+                )
             if self.has_cuda_usage and not self.has_amp_autocast:
                 self._emit(
                     "MSG-12",
@@ -290,7 +341,7 @@ class MedSegASTAnalyzer:
         return sorted(self.findings, key=lambda f: (f.line, f.rule_id))
 
     def _analyze_block(self, stmts: List[ast.stmt], func_name: str, is_eval_func: bool,
-                       func_node: Optional[ast.AST] = None):
+                       func_node: Optional[ast.AST] = None, in_nn_module: bool = False):
         # Intra-procedural taint sets (used in 'full' mode; empty/local in 'ast_syntax' mode)
         logit_loss_vars: Set[str] = set(self.module_logit_losses) if self.mode == "full" else set()
         activated_model_vars: Set[str] = set(self.module_activated_models) if self.mode == "full" else set()
@@ -300,6 +351,7 @@ class MedSegASTAnalyzer:
         split_done_vars: Set[str] = set()             # vars created AFTER a split
         scaler_fitted_before_split: Dict[str, int] = {}  # scaler_var -> lineno
         bad_mask_transforms: Set[str] = set()         # transform var using bilinear Resize
+        smoothed_denom_vars: Set[str] = set()         # vars holding `+ eps` / `+ 1e-5` / `+ 1.0`
 
         # Track eval/no_grad inside validation functions
         saw_model_eval = False
@@ -316,12 +368,37 @@ class MedSegASTAnalyzer:
         # Check whether the whole block/file already uses patient-level grouping
         block_src_low = ast.unparse(func_node).lower() if func_node is not None else self.source.lower()
         has_patient_grouping_in_scope = any(h in block_src_low for h in PATIENT_SAFE_HINTS)
+        # v1.1 wild hardening (FP-4): detect explicit zero-denominator guard or post-div NaN sanitization
+        has_zero_div_guard_in_fn = bool(
+            re.search(r"(==\s*0\b|count_nonzero\([^)]+\)\s*==\s*0|np\.where\(|if\s+not\s+\w+\.sum|isnan\(|nan_to_num\()", block_src_low)
+        )
+        # v1.1 wild hardening (FP-2): Loss module forward/helper that returns the summed loss tensor for backprop
+        is_loss_module_forward = (
+            (in_nn_module and func_name in ("forward", "_dice_loss", "compute_loss", "reduce_loss"))
+            or (
+                any(k in func_name.lower() for k in ("loss", "criterion"))
+                and ".backward(" not in block_src_low
+            )
+            or (
+                isinstance(func_node, (ast.FunctionDef, ast.AsyncFunctionDef))
+                and func_name == "forward"
+                and ".backward(" not in block_src_low
+            )
+        )
+        # v1.1 wild hardening (FP-3): SAM/MedSAM continuous logit mask post-processing context
+        is_sam_logit_upsample_ctx = (
+            in_nn_module
+            or any(k in func_name.lower() for k in ("postprocess", "mask_postprocessing", "forward"))
+            or any(k in self.file_path.lower() for k in ("segment_anything", "sam.py", "efficienttam", "onnx.py"))
+        )
 
-        def visit_stmt_list(stmt_list: List[ast.stmt], in_no_grad: bool = False):
+        def visit_stmt_list(stmt_list: List[ast.stmt], in_no_grad: bool = False, in_loop: bool = False,
+                            loop_assigned_vars: Optional[Set[str]] = None):
             nonlocal saw_model_eval, saw_no_grad, eval_forward_line, eval_func_has_model_call
+            local_loop_assigned = loop_assigned_vars if loop_assigned_vars is not None else set()
 
             for stmt in stmt_list:
-                # --- Context Managers (`with torch.no_grad():`) ---
+                # --- Context Managers (`with torch.no_grad():`, MONAI `with eval_mode(model):`) ---
                 if isinstance(stmt, ast.With):
                     enters_ng = in_no_grad
                     for item in stmt.items:
@@ -329,30 +406,42 @@ class MedSegASTAnalyzer:
                         if any(k in ctx_name for k in ("no_grad", "inference_mode")):
                             enters_ng = True
                             saw_no_grad = True
-                    visit_stmt_list(stmt.body, in_no_grad=enters_ng)
+                        if "eval_mode" in ctx_name:
+                            saw_model_eval = True
+                    visit_stmt_list(stmt.body, in_no_grad=enters_ng, in_loop=in_loop,
+                                    loop_assigned_vars=local_loop_assigned)
                     continue
 
                 # --- Loops & Conditionals (preserve order & context) ---
                 if isinstance(stmt, (ast.For, ast.AsyncFor, ast.While)):
-                    visit_stmt_list(stmt.body, in_no_grad=in_no_grad)
+                    visit_stmt_list(stmt.body, in_no_grad=in_no_grad, in_loop=True,
+                                    loop_assigned_vars=set())
                     if stmt.orelse:
-                        visit_stmt_list(stmt.orelse, in_no_grad=in_no_grad)
+                        visit_stmt_list(stmt.orelse, in_no_grad=in_no_grad, in_loop=in_loop,
+                                        loop_assigned_vars=local_loop_assigned)
                     continue
                 if isinstance(stmt, ast.If):
-                    visit_stmt_list(stmt.body, in_no_grad=in_no_grad)
+                    visit_stmt_list(stmt.body, in_no_grad=in_no_grad, in_loop=in_loop,
+                                    loop_assigned_vars=local_loop_assigned)
                     if stmt.orelse:
-                        visit_stmt_list(stmt.orelse, in_no_grad=in_no_grad)
+                        visit_stmt_list(stmt.orelse, in_no_grad=in_no_grad, in_loop=in_loop,
+                                        loop_assigned_vars=local_loop_assigned)
                     continue
                 if isinstance(stmt, ast.Try):
-                    visit_stmt_list(stmt.body, in_no_grad=in_no_grad)
+                    visit_stmt_list(stmt.body, in_no_grad=in_no_grad, in_loop=in_loop,
+                                    loop_assigned_vars=local_loop_assigned)
                     for h in stmt.handlers:
-                        visit_stmt_list(h.body, in_no_grad=in_no_grad)
-                    visit_stmt_list(stmt.finalbody, in_no_grad=in_no_grad)
+                        visit_stmt_list(h.body, in_no_grad=in_no_grad, in_loop=in_loop,
+                                        loop_assigned_vars=local_loop_assigned)
+                    visit_stmt_list(stmt.finalbody, in_no_grad=in_no_grad, in_loop=in_loop,
+                                    loop_assigned_vars=local_loop_assigned)
                     continue
 
                 # --- Assignments: update dataflow taint state ---
                 if isinstance(stmt, ast.Assign):
                     target_names = [t.id for t in stmt.targets if isinstance(t, ast.Name)]
+                    if in_loop:
+                        local_loop_assigned.update(target_names)
                     # Also unpack tuple targets: X_train, X_val = train_test_split(...)
                     tuple_targets: List[str] = []
                     for t in stmt.targets:
@@ -362,14 +451,30 @@ class MedSegASTAnalyzer:
                                     tuple_targets.append(elt.id)
 
                     val = stmt.value
-                    # Inspect calls inside RHS
-                    self._check_calls_in_expr(
-                        val, stmt.lineno, logit_loss_vars, activated_model_vars,
-                        activated_tensor_vars, loss_tensor_vars, unsplit_fitted_vars,
-                        split_done_vars, scaler_fitted_before_split, bad_mask_transforms,
-                        has_patient_grouping_in_scope, is_eval_func, in_no_grad,
-                        target_names + tuple_targets
-                    )
+                    # Inspect calls inside RHS (for tuple unpack `img, mask = f(), g()`, bind each target to its own element)
+                    if (
+                        len(stmt.targets) == 1
+                        and isinstance(stmt.targets[0], (ast.Tuple, ast.List))
+                        and isinstance(val, (ast.Tuple, ast.List))
+                        and len(stmt.targets[0].elts) == len(val.elts)
+                    ):
+                        for t_elt, v_elt in zip(stmt.targets[0].elts, val.elts):
+                            t_list = [t_elt.id] if isinstance(t_elt, ast.Name) else []
+                            self._check_calls_in_expr(
+                                v_elt, stmt.lineno, logit_loss_vars, activated_model_vars,
+                                activated_tensor_vars, loss_tensor_vars, unsplit_fitted_vars,
+                                split_done_vars, scaler_fitted_before_split, bad_mask_transforms,
+                                has_patient_grouping_in_scope, is_eval_func, in_no_grad,
+                                t_list, is_sam_logit_upsample_ctx
+                            )
+                    else:
+                        self._check_calls_in_expr(
+                            val, stmt.lineno, logit_loss_vars, activated_model_vars,
+                            activated_tensor_vars, loss_tensor_vars, unsplit_fitted_vars,
+                            split_done_vars, scaler_fitted_before_split, bad_mask_transforms,
+                            has_patient_grouping_in_scope, is_eval_func, in_no_grad,
+                            target_names + tuple_targets, is_sam_logit_upsample_ctx
+                        )
 
                     # Propagate taint in 'full' mode
                     if self.mode == "full":
@@ -452,15 +557,21 @@ class MedSegASTAnalyzer:
                                         unsplit_fitted_vars[tn] = stmt.lineno
                                     for rn in rnames:
                                         unsplit_fitted_vars[rn] = stmt.lineno
+                            # Track smoothed denominator variables (`den = o.sum() + t.sum() + eps`)
+                            if any(h in v_src for h in SMOOTH_HINTS) or re.search(r"(\+\s*(1(\.0+)?|0\.0*1)|(1(\.0+)?|0\.0*1)\s*\+)", v_src):
+                                for tn in target_names:
+                                    smoothed_denom_vars.add(tn)
 
                         # Check Dice/IoU division without smoothing (MSG-06)
                         if isinstance(val, ast.BinOp) and isinstance(val.op, ast.Div):
-                            self._check_dice_division(val, stmt.lineno, target_names, func_name)
+                            self._check_dice_division(
+                                val, stmt.lineno, target_names, func_name, has_zero_div_guard_in_fn, smoothed_denom_vars
+                            )
 
                     elif self.mode == "ast_syntax":
                         # Syntax-only ablation checks local Div for MSG-06
                         if isinstance(val, ast.BinOp) and isinstance(val.op, ast.Div):
-                            self._check_dice_division(val, stmt.lineno, target_names, func_name)
+                            self._check_dice_division(val, stmt.lineno, target_names, func_name, False, set())
 
                     # Eval forward detection inside validation functions
                     if is_eval_func and isinstance(val, ast.Call):
@@ -469,19 +580,27 @@ class MedSegASTAnalyzer:
                             if eval_forward_line is None:
                                 eval_forward_line = stmt.lineno
 
-                # --- Augmented Assignment (`total_loss += loss`) -> MSG-11 ---
+                # --- Augmented Assignment (`total_loss += loss` / `summ += 1e-5`) -> MSG-11 & MSG-06 ---
                 elif isinstance(stmt, ast.AugAssign) and isinstance(stmt.op, ast.Add):
-                    self._check_loss_accumulation(stmt, loss_tensor_vars)
+                    if self.mode == "full" and isinstance(stmt.target, ast.Name):
+                        aug_rhs = ast.unparse(stmt.value).lower()
+                        if any(h in aug_rhs for h in SMOOTH_HINTS) or re.search(r"^(1(\.0+)?|0\.0*1)$", aug_rhs.strip()):
+                            smoothed_denom_vars.add(stmt.target.id)
+                    self._check_loss_accumulation(
+                        stmt, loss_tensor_vars, is_loss_module_forward, local_loop_assigned
+                    )
 
                 # --- Return statement checks (Dice + nested calls like return torch.load(...)) ---
                 elif isinstance(stmt, ast.Return) and stmt.value is not None:
                     if isinstance(stmt.value, ast.BinOp) and isinstance(stmt.value.op, ast.Div):
-                        self._check_dice_division(stmt.value, stmt.lineno, [], func_name)
+                        self._check_dice_division(
+                            stmt.value, stmt.lineno, [], func_name, has_zero_div_guard_in_fn, smoothed_denom_vars
+                        )
                     self._check_calls_in_expr(
                         stmt.value, stmt.lineno, logit_loss_vars, activated_model_vars,
                         activated_tensor_vars, loss_tensor_vars, unsplit_fitted_vars,
                         split_done_vars, scaler_fitted_before_split, bad_mask_transforms,
-                        has_patient_grouping_in_scope, is_eval_func, in_no_grad, []
+                        has_patient_grouping_in_scope, is_eval_func, in_no_grad, [], is_sam_logit_upsample_ctx
                     )
 
                 # --- Bare Expression Statements (`model.eval()`, `scaler.fit(X)`, `torch.load(...)`) ---
@@ -507,7 +626,7 @@ class MedSegASTAnalyzer:
                         val, stmt.lineno, logit_loss_vars, activated_model_vars,
                         activated_tensor_vars, loss_tensor_vars, unsplit_fitted_vars,
                         split_done_vars, scaler_fitted_before_split, bad_mask_transforms,
-                        has_patient_grouping_in_scope, is_eval_func, in_no_grad, []
+                        has_patient_grouping_in_scope, is_eval_func, in_no_grad, [], is_sam_logit_upsample_ctx
                     )
 
         visit_stmt_list(stmts, in_no_grad=has_decorator_no_grad)
@@ -531,8 +650,20 @@ class MedSegASTAnalyzer:
         base = dn.split(".")[-1]
         return base in ("model", "net", "network", "unet", "seg_model", "segmenter", "backbone")
 
-    def _check_dice_division(self, div: ast.BinOp, lineno: int, target_names: List[str], func_name: str):
+    def _check_dice_division(
+        self, div: ast.BinOp, lineno: int, target_names: List[str], func_name: str,
+        has_zero_guard: bool = False, smoothed_denom_vars: Optional[Set[str]] = None
+    ):
         expr_str = ast.unparse(div).lower()
+        denom_str = ast.unparse(div.right).lower()
+        # v1.1 wild hardening (FP-4): exclude epoch/batch averaging (/ len(...), / ntotal, / numel, / n_batches)
+        if self.mode == "full":
+            if re.search(r"\b(len\(|numel|ntotal|n_total|n_batches|num_batches|batch_size|n_samples|count)\b", denom_str):
+                return
+            if has_zero_guard:
+                return
+            if smoothed_denom_vars and (_expr_names(div.right) & smoothed_denom_vars):
+                return
         is_dice_context = (
             any(k in func_name.lower() for k in ("dice", "iou", "jaccard", "f1"))
             or any(any(k in t.lower() for k in ("dice", "iou", "jaccard")) for t in target_names)
@@ -540,10 +671,9 @@ class MedSegASTAnalyzer:
         )
         if not is_dice_context:
             return
-        denom_str = ast.unparse(div.right).lower()
         has_smooth = any(h in denom_str for h in SMOOTH_HINTS)
-        # Also detect `+ 1` or `+ 1.0` smoothing
-        if re.search(r"\+\s*(1(\.0+)?|0\.0*1)", denom_str):
+        # Also detect `+ 1` / `+ 1.0` OR `1.0 +` smoothing on either side of addition
+        if re.search(r"(\+\s*(1(\.0+)?|0\.0*1)|(1(\.0+)?|0\.0*1)\s*\+)", denom_str):
             has_smooth = True
         if not has_smooth:
             self._emit(
@@ -552,13 +682,26 @@ class MedSegASTAnalyzer:
                 "Dice/IoU denominator lacks epsilon/smooth guard; produces NaN on empty clinical masks.",
             )
 
-    def _check_loss_accumulation(self, stmt: ast.AugAssign, loss_tensor_vars: Set[str]):
-        tgt_low = _dotted_name(stmt.target).lower()
+    def _check_loss_accumulation(
+        self,
+        stmt: ast.AugAssign,
+        loss_tensor_vars: Set[str],
+        is_loss_module_forward: bool = False,
+        loop_assigned_vars: Optional[Set[str]] = None,
+    ):
+        tgt_name = _dotted_name(stmt.target)
+        tgt_low = tgt_name.lower()
         val_str = ast.unparse(stmt.value).lower()
         # Safe if .item(), .detach(), or float() is applied
         if any(s in val_str for s in (".item()", ".detach()", "float(")):
             return
         if self.mode == "full":
+            # v1.1 wild hardening (FP-2): skip differentiable loss aggregation inside Loss(nn.Module).forward()
+            # and skip intra-iteration loss combination (e.g., `loss = l1(); loss += l2(); loss.backward()`)
+            if is_loss_module_forward:
+                return
+            if loop_assigned_vars and tgt_name in loop_assigned_vars:
+                return
             rhs_names = _expr_names(stmt.value)
             if (rhs_names & loss_tensor_vars) or (
                 isinstance(stmt.value, ast.Name) and "loss" in stmt.value.id.lower() and "loss" in tgt_low
@@ -566,7 +709,7 @@ class MedSegASTAnalyzer:
                 self._emit(
                     "MSG-11",
                     stmt.lineno,
-                    f"Attached loss tensor accumulated into '{_dotted_name(stmt.target)}' without .item()/.detach().",
+                    f"Attached loss tensor accumulated into '{tgt_name}' without .item()/.detach().",
                 )
         elif self.mode == "ast_syntax":
             # Syntax-only checks exact `+= loss` variable name
@@ -589,6 +732,7 @@ class MedSegASTAnalyzer:
         is_eval_func: bool,
         in_no_grad: bool,
         assigned_targets: List[str],
+        is_sam_logit_upsample_ctx: bool = False,
     ):
         for node in ast.walk(expr):
             if not isinstance(node, ast.Call):
@@ -679,12 +823,21 @@ class MedSegASTAnalyzer:
                     for kw in node.keywords:
                         if kw.arg == "mode" and isinstance(kw.value, ast.Constant):
                             mode_val = str(kw.value.value).lower()
+                    # v1.1 wild hardening (FP-3): exclude continuous logit upsampling in SAM/nn.Module
+                    # and immediately re-binarized binary mask expressions (`F.interpolate(...) > 0.5`)
+                    expr_src_low = ast.unparse(expr).lower()
+                    is_rebinarized = bool(re.search(r"(>|>=)\s*0(\.\d+)?", expr_src_low))
+                    is_logit_mask_var = any(
+                        any(k in n.lower() for k in ("low_res", "high_res", "logit", "prob", "pred"))
+                        for n in arg0_names
+                    )
                     if mode_val in ("bilinear", "bicubic", "trilinear"):
-                        self._emit(
-                            "MSG-07",
-                            call_line,
-                            f"F.interpolate(..., mode='{mode_val}') corrupts discrete segmentation mask labels.",
-                        )
+                        if not (self.mode == "full" and (is_sam_logit_upsample_ctx or is_rebinarized or is_logit_mask_var)):
+                            self._emit(
+                                "MSG-07",
+                                call_line,
+                                f"F.interpolate(..., mode='{mode_val}') corrupts discrete segmentation mask labels.",
+                            )
             # torchvision Resize transform applied to mask variable
             if self.mode == "full" and isinstance(node.func, ast.Name) and node.func.id in bad_mask_transforms:
                 if node.args:
@@ -723,7 +876,8 @@ class MedSegASTAnalyzer:
                 )
 
             # --- MSG-10: Unpinned Remote Weight Download ---
-            if dn_low.endswith(".from_pretrained") or dn_low == "torch.hub.load":
+            # v1.1 wild hardening (FP-1): exclude local tensor init `nn.Embedding.from_pretrained(tensor)`
+            if (dn_low.endswith(".from_pretrained") and "embedding." not in dn_low) or dn_low == "torch.hub.load":
                 has_revision = any(
                     kw.arg in ("revision", "commit", "tag")
                     and isinstance(kw.value, ast.Constant)

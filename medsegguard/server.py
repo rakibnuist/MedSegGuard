@@ -272,6 +272,10 @@ class MedSegGuardHandler(BaseHTTPRequestHandler):
             return
 
         if req_path == "/api/experiments":
+            exp_bundle = DOCS_DIR / "data" / "experiments.json"
+            if exp_bundle.exists():
+                self._send_json(json.loads(exp_bundle.read_text(encoding="utf-8")))
+                return
             bench = json.loads((RESULTS_DIR / "benchmark_eval.json").read_text()) if (RESULTS_DIR / "benchmark_eval.json").exists() else {}
             gpu = json.loads((RESULTS_DIR / "clinical_gpu_experiments.json").read_text()) if (RESULTS_DIR / "clinical_gpu_experiments.json").exists() else {}
             self._send_json({"benchmark": bench, "clinical_gpu": gpu})

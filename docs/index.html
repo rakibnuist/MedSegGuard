@@ -46,6 +46,9 @@
       <button class="tab-btn" data-tab="benchmarks">
         Empirical Results &amp; Figures <span class="tab-badge">0.986 MCC</span>
       </button>
+      <button class="tab-btn" data-tab="mining">
+        GitHub Mining Study <span class="tab-badge">50 Repos · 988K LOC</span>
+      </button>
       <button class="tab-btn" data-tab="catalog">
         Defect Taxonomy <span class="tab-badge">MSG-01..12</span>
       </button>
@@ -281,7 +284,48 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: 12-RULE TAXONOMY ==================== -->
+    <!-- ==================== TAB 4: GITHUB MINING STUDY (MEDSEGMINE-50) ==================== -->
+    <section id="tab-mining" class="tab-panel">
+      <div class="kpi-strip">
+        <div class="kpi-tile"><div class="kv" style="color:var(--teal);">50</div><div class="kl">Flagship GitHub Repos</div><div class="ks">66,264 ★ · 5,023 .py files</div></div>
+        <div class="kpi-tile indigo"><div class="kv" style="color:var(--indigo);">988.4K</div><div class="kl">Production LOC Audited</div><div class="ks">34.2 s · 28.9K LOC/s · 0 crashes</div></div>
+        <div class="kpi-tile crimson"><div class="kv" style="color:var(--crimson);">92.0%</div><div class="kl">Repos Failing CI Gate</div><div class="ks">46/50 ship CWE-502 torch.load</div></div>
+        <div class="kpi-tile"><div class="kv" style="color:var(--emerald);">81.2%</div><div class="kl">Audited Wild Precision</div><div class="ks">v1.1 (+26.2 pp vs v1.0, p=.0006)</div></div>
+        <div class="kpi-tile amber"><div class="kv" style="color:var(--amber);">−31.0%</div><div class="kl">Noise Eliminated (v1.1)</div><div class="ks">846 → 584 alerts · 0 reg.</div></div>
+        <div class="kpi-tile indigo"><div class="kv" style="color:var(--indigo);">6.5×</div><div class="kl">Unpinned Hub Surge</div><div class="ks">2.9% (≤2022) → 18.8% (2023–26)</div></div>
+      </div>
+
+      <div class="fig-grid" style="margin-bottom:18px;">
+        <div class="fig-card">
+          <img src="./assets/figures/fig5_github_mining_prevalence.png" alt="Figure 5: MedSegMine-50 Prevalence & Temporal Shift" data-lightbox />
+          <div class="fig-cap"><b>Figure 5:</b> Real-world prevalence across 50 flagship PyTorch medical segmentation repos (988,371 LOC) and Legacy vs. Foundation-Model Era shift.</div>
+        </div>
+        <div class="fig-card">
+          <img src="./assets/figures/fig6_mining_hardening_and_stats.png" alt="Figure 6: Empirical Hardening & Popularity Correlation" data-lightbox />
+          <div class="fig-cap"><b>Figure 6:</b> Empirical hardening loop (55.0% → 81.2% audited wild precision, Fisher p=0.0006) and Stars vs. Defect Density (Spearman ρ=−0.154, p=0.29).</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-head">
+          <div class="card-title">Searchable MedSegMine-50 Repository Leaderboard (Click Repo to View on GitHub)</div>
+          <div class="toolbar-group">
+            <input id="miningSearchInput" class="text-input" type="text" placeholder="Filter repo (e.g., nnUNet, MONAI, MedSAM)..." style="width:280px;" />
+            <a class="btn btn-sm btn-indigo" href="https://github.com/rakibnuist/MedSegGuard/blob/main/mining_study/MEDSEGMINE_50_REPORT.md" target="_blank" rel="noopener">Full Mining Study Report</a>
+          </div>
+        </div>
+        <div style="overflow-x:auto;max-height:420px;">
+          <table class="data-table" id="miningRepoTable">
+            <thead>
+              <tr><th>#</th><th>Repository</th><th>Stars</th><th>Era</th><th>Py Files</th><th>LOC</th><th>Findings</th><th>/ kLOC</th><th>CRIT</th><th>HIGH</th><th>MED</th><th>LOW</th><th>CI Gate</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 12-RULE TAXONOMY ==================== -->
     <section id="tab-catalog" class="tab-panel">
       <div class="preset-bar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
         <span class="section-label">Filter 12 Silent Clinical-AI Defect Rules by Software Engineering Pillar</span>
