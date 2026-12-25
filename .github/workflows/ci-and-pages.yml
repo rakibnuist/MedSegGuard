@@ -1,0 +1,80 @@
+name: CI Tests & Deploy MedSegGuard Live Studio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Static, Server & CLI Verification (Python 3.11)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run MedSegGuard test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Verify CLI CI-Gate blocks defective clinical pipeline (exit code 2)
+        run: |
+          set +e
+          python -m medsegguard benchmarks/medsegbench_se/bug_12_breast_us.py --fail-on-critical
+          rc=$?
+          echo "Observed exit code: $rc"
+          test "$rc" -eq 2
+
+      - name: Verify CLI CI-Gate passes clean hard-negative control (exit code 0)
+        run: |
+          python -m medsegguard benchmarks/medsegbench_se/clean_04_colon_polyp.py --fail-on-critical
+
+      - name: Verify web studio asset sync stays reproducible
+        run: python scripts/sync_web_assets.py
+
+  deploy-pages:
+    name: Deploy MedSegGuard Live Studio to GitHub Pages
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Sync latest MedSegGuard engine & artifacts into docs/
+        run: python scripts/sync_web_assets.py
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload docs/ artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

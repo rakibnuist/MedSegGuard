@@ -1,0 +1,80 @@
+{
+  "bomFormat": "MedAIBOM-CycloneDX-Lite",
+  "specVersion": "1.0",
+  "tool": {
+    "name": "MedSegGuard",
+    "version": "1.0.0"
+  },
+  "timestamp": "2026-12-25T16:04:11.045839+00:00",
+  "target": "benchmarks/medsegbench_se/bug_12_breast_us.py",
+  "summary": {
+    "files_scanned": 1,
+    "total_findings": 3,
+    "severity_breakdown": {
+      "CRITICAL": 3,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0
+    },
+    "pillar_breakdown": {
+      "Clinical Data & Eval Hygiene": 1,
+      "AI Supply-Chain Security": 1,
+      "Segmentation Semantics & Numerics": 1
+    },
+    "clinical_trust_score": 25,
+    "ci_gate_status": "FAIL"
+  },
+  "components": {
+    "python_dependencies": [
+      "numpy",
+      "pickle",
+      "sklearn",
+      "torch",
+      "torchvision",
+      "transformers"
+    ],
+    "segmentation_model_classes": [
+      "bug_12_breast_us.py::SegNet_12"
+    ],
+    "source_file_digests_sha256": {
+      "bug_12_breast_us.py": "80e2e1adce49b965"
+    }
+  },
+  "static_findings": [
+    {
+      "rule_id": "MSG-01",
+      "file_path": "benchmarks/medsegbench_se/bug_12_breast_us.py",
+      "line": 29,
+      "severity": "CRITICAL",
+      "pillar": "Clinical Data & Eval Hygiene",
+      "message": "train_test_split() splits samples randomly without patient-ID grouping (GroupKFold/patient_id).",
+      "evidence": "X_tr, X_val, y_tr, y_val = train_test_split(ct_slices, masks, test_size=0.2, random_state=7)",
+      "remediation": "Group splits strictly by patient_id using GroupKFold, StratifiedGroupKFold, or GroupShuffleSplit before extracting 2D slices.",
+      "analyzer_stage": "AST+Dataflow"
+    },
+    {
+      "rule_id": "MSG-09",
+      "file_path": "benchmarks/medsegbench_se/bug_12_breast_us.py",
+      "line": 35,
+      "severity": "CRITICAL",
+      "pillar": "AI Supply-Chain Security",
+      "message": "Unsafe deserialization via pickle.load() enables arbitrary code execution (CWE-502).",
+      "evidence": "return pickle.load(fh)",
+      "remediation": "Pass weights_only=True to torch.load() or migrate model weights to the safetensors format.",
+      "analyzer_stage": "AST+Dataflow"
+    },
+    {
+      "rule_id": "MSG-04",
+      "file_path": "benchmarks/medsegbench_se/bug_12_breast_us.py",
+      "line": 47,
+      "severity": "CRITICAL",
+      "pillar": "Segmentation Semantics & Numerics",
+      "message": "Variable 'preds' carries sigmoid/softmax activation into logit loss 'criterion'.",
+      "evidence": "loss = criterion(preds, y)",
+      "remediation": "Return raw unnormalized logits from model.forward() when using BCEWithLogitsLoss or CrossEntropyLoss; apply sigmoid/softmax only at metric/inference time.",
+      "analyzer_stage": "AST+Dataflow"
+    }
+  ],
+  "dynamic_oracle_checks": [],
+  "green_efficiency_profile": {}
+}

@@ -1,0 +1,295 @@
+{
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "clinical_conditions": {
+    "clean_patient_split": {
+      "val_dice_mean": 0.6134,
+      "val_dice_std": 0.0746,
+      "unseen_patient_test_dice_mean": 0.6716,
+      "unseen_patient_test_dice_std": 0.0428,
+      "val_minus_test_gap_mean": -0.0582,
+      "val_minus_test_gap_std": 0.0372,
+      "test_brier_mean": 0.0139,
+      "test_brier_std": 0.0012,
+      "unsmoothed_nan_rate_mean": 0.1065,
+      "unsmoothed_nan_rate_std": 0.0342,
+      "runs": [
+        {
+          "val_dice": 0.705,
+          "unseen_patient_test_dice": 0.7312,
+          "val_minus_test_gap": -0.0262,
+          "test_brier": 0.0151,
+          "unsmoothed_nan_rate": 0.1111
+        },
+        {
+          "val_dice": 0.6128,
+          "unseen_patient_test_dice": 0.6508,
+          "val_minus_test_gap": -0.038,
+          "test_brier": 0.0144,
+          "unsmoothed_nan_rate": 0.0625
+        },
+        {
+          "val_dice": 0.5223,
+          "unseen_patient_test_dice": 0.6327,
+          "val_minus_test_gap": -0.1104,
+          "test_brier": 0.0123,
+          "unsmoothed_nan_rate": 0.1458
+        }
+      ]
+    },
+    "leaky_slice_split_msg01": {
+      "val_dice_mean": 0.6569,
+      "val_dice_std": 0.0544,
+      "unseen_patient_test_dice_mean": 0.5406,
+      "unseen_patient_test_dice_std": 0.0278,
+      "val_minus_test_gap_mean": 0.1164,
+      "val_minus_test_gap_std": 0.0273,
+      "test_brier_mean": 0.0136,
+      "test_brier_std": 0.0001,
+      "unsmoothed_nan_rate_mean": 0.0996,
+      "unsmoothed_nan_rate_std": 0.0342,
+      "runs": [
+        {
+          "val_dice": 0.7339,
+          "unseen_patient_test_dice": 0.5794,
+          "val_minus_test_gap": 0.1545,
+          "test_brier": 0.0137,
+          "unsmoothed_nan_rate": 0.0556
+        },
+        {
+          "val_dice": 0.6189,
+          "unseen_patient_test_dice": 0.516,
+          "val_minus_test_gap": 0.1029,
+          "test_brier": 0.0134,
+          "unsmoothed_nan_rate": 0.1042
+        },
+        {
+          "val_dice": 0.618,
+          "unseen_patient_test_dice": 0.5263,
+          "val_minus_test_gap": 0.0918,
+          "test_brier": 0.0137,
+          "unsmoothed_nan_rate": 0.1389
+        }
+      ]
+    },
+    "double_sigmoid_msg04": {
+      "val_dice_mean": 0.0587,
+      "val_dice_std": 0.009,
+      "unseen_patient_test_dice_mean": 0.0567,
+      "unseen_patient_test_dice_std": 0.0,
+      "val_minus_test_gap_mean": 0.002,
+      "val_minus_test_gap_std": 0.009,
+      "test_brier_mean": 0.2494,
+      "test_brier_std": 0.0001,
+      "unsmoothed_nan_rate_mean": 0.0,
+      "unsmoothed_nan_rate_std": 0.0,
+      "runs": [
+        {
+          "val_dice": 0.0475,
+          "unseen_patient_test_dice": 0.0567,
+          "val_minus_test_gap": -0.0092,
+          "test_brier": 0.2492,
+          "unsmoothed_nan_rate": 0.0
+        },
+        {
+          "val_dice": 0.0695,
+          "unseen_patient_test_dice": 0.0567,
+          "val_minus_test_gap": 0.0128,
+          "test_brier": 0.2494,
+          "unsmoothed_nan_rate": 0.0
+        },
+        {
+          "val_dice": 0.059,
+          "unseen_patient_test_dice": 0.0567,
+          "val_minus_test_gap": 0.0023,
+          "test_brier": 0.2495,
+          "unsmoothed_nan_rate": 0.0
+        }
+      ]
+    }
+  },
+  "autograd_leak_msg11": {
+    "steps_planned": 24,
+    "clean_vram_mb_trace": [
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88,
+      7.88
+    ],
+    "leaky_vram_mb_trace": [
+      162.64,
+      317.41,
+      472.18,
+      626.94,
+      781.71,
+      936.47,
+      1091.24,
+      1246.0,
+      1400.77,
+      1555.54,
+      1710.3,
+      1865.07,
+      2019.83,
+      2174.6,
+      2329.36,
+      2484.13,
+      2638.89,
+      2793.66,
+      2948.43,
+      3103.19,
+      3257.96,
+      3412.72,
+      3567.49
+    ],
+    "clean_final_mb": 7.88,
+    "leaky_peak_mb": 3567.49,
+    "leaky_oom_step": 24,
+    "vram_inflation_ratio": 452.73
+  },
+  "green_profiling_msg12": {
+    "res_128_fp32": {
+      "device": "cuda",
+      "precision": "FP32",
+      "params_m": 1.926,
+      "mean_latency_ms": 45.567,
+      "throughput_slices_per_sec": 175.6,
+      "peak_vram_mb": 351.89,
+      "est_energy_j_per_1k_slices": 427.19
+    },
+    "res_128_amp": {
+      "device": "cuda",
+      "precision": "AMP-FP16",
+      "params_m": 1.926,
+      "mean_latency_ms": 23.713,
+      "throughput_slices_per_sec": 337.4,
+      "peak_vram_mb": 191.96,
+      "est_energy_j_per_1k_slices": 222.31
+    },
+    "res_256_fp32": {
+      "device": "cuda",
+      "precision": "FP32",
+      "params_m": 1.926,
+      "mean_latency_ms": 161.627,
+      "throughput_slices_per_sec": 49.5,
+      "peak_vram_mb": 1377.43,
+      "est_energy_j_per_1k_slices": 1515.25
+    },
+    "res_256_amp": {
+      "device": "cuda",
+      "precision": "AMP-FP16",
+      "params_m": 1.926,
+      "mean_latency_ms": 88.895,
+      "throughput_slices_per_sec": 90.0,
+      "peak_vram_mb": 728.99,
+      "est_energy_j_per_1k_slices": 833.39
+    }
+  },
+  "dynamic_oracle": {
+    "clean_model": [
+      {
+        "check_name": "Deterministic Inference Repeatability",
+        "passed": true,
+        "metric_value": 0.0,
+        "threshold": "< 1e-6",
+        "detail": "Verifies identical outputs across repeated eval() passes (catches active Dropout / stochastic layers)."
+      },
+      {
+        "check_name": "Logit-Loss Activation Contract (MSG-04 Oracle)",
+        "passed": true,
+        "metric_value": 1.7439,
+        "threshold": "span > 1.0 (unbounded logits)",
+        "detail": "Saturation probe range=[-0.289, 1.455]; loss=BCEWithLogitsLoss."
+      },
+      {
+        "check_name": "Metamorphic Flip Stability (L1 Drift)",
+        "passed": true,
+        "metric_value": 0.00245,
+        "threshold": "< 0.25 mean prob drift",
+        "detail": "Measures segmentation mask consistency under clinical horizontal reflection."
+      },
+      {
+        "check_name": "Empty-Slice Numerical & Gradient Stability",
+        "passed": true,
+        "metric_value": 0.7881399989128113,
+        "threshold": "finite loss & gradients",
+        "detail": "Ensures lesion-free negative clinical slices produce finite loss without NaN collapse."
+      },
+      {
+        "check_name": "Gradient-Flow Liveness Across Layers",
+        "passed": true,
+        "metric_value": 1.0,
+        "threshold": ">= 0.90 active param tensors",
+        "detail": "100% of trainable parameter tensors received non-zero gradients."
+      }
+    ],
+    "buggy_sigmoid_model": [
+      {
+        "check_name": "Deterministic Inference Repeatability",
+        "passed": true,
+        "metric_value": 0.0,
+        "threshold": "< 1e-6",
+        "detail": "Verifies identical outputs across repeated eval() passes (catches active Dropout / stochastic layers)."
+      },
+      {
+        "check_name": "Logit-Loss Activation Contract (MSG-04 Oracle)",
+        "passed": false,
+        "metric_value": 0.3825,
+        "threshold": "span > 1.0 (unbounded logits)",
+        "detail": "Saturation probe range=[0.428, 0.811]; loss=BCEWithLogitsLoss."
+      },
+      {
+        "check_name": "Metamorphic Flip Stability (L1 Drift)",
+        "passed": true,
+        "metric_value": 0.00245,
+        "threshold": "< 0.25 mean prob drift",
+        "detail": "Measures segmentation mask consistency under clinical horizontal reflection."
+      },
+      {
+        "check_name": "Empty-Slice Numerical & Gradient Stability",
+        "passed": true,
+        "metric_value": 0.9965734481811523,
+        "threshold": "finite loss & gradients",
+        "detail": "Ensures lesion-free negative clinical slices produce finite loss without NaN collapse."
+      },
+      {
+        "check_name": "Gradient-Flow Liveness Across Layers",
+        "passed": true,
+        "metric_value": 1.0,
+        "threshold": ">= 0.90 active param tensors",
+        "detail": "100% of trainable parameter tensors received non-zero gradients."
+      }
+    ]
+  },
+  "wild_codebase_audit": {
+    "target": "medical_seg_nas_repo/scripts",
+    "files_scanned": 45,
+    "total_loc": 19376,
+    "elapsed_ms": 1145.54,
+    "loc_per_sec": 16914.2,
+    "total_findings": 9,
+    "by_rule": {
+      "MSG-08": 1,
+      "MSG-09": 8
+    },
+    "trust_score": 0
+  }
+}

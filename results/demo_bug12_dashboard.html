@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>MedSegGuard Clinical-AI Audit Report</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; background:#F7F9FC; color:#0F172A; margin:0; padding:28px; }
+  .wrap { max-width:1120px; margin:0 auto; }
+  .hero { background:#0B1221; color:#F8FAFC; padding:22px 26px; border-radius:10px; border-top:5px solid #C81E3A; }
+  .hero h1 { margin:0 0 6px 0; font-size:22px; }
+  .kpis { display:flex; gap:14px; margin:18px 0; }
+  .kpi { flex:1; background:#fff; border:1px solid #DCE3EE; border-radius:8px; padding:14px; text-align:center; }
+  .kpi .v { font-size:26px; font-weight:800; }
+  .kpi .l { font-size:12px; color:#64748B; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border-radius:8px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.06); }
+  th { background:#0F172A; color:#fff; padding:10px 12px; text-align:left; font-size:12px; }
+  td { border-bottom:1px solid #E2E8F0; padding:10px 12px; font-size:13px; vertical-align:top; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div style="font-family:monospace;font-size:11px;color:#2DD4BF">MEDSEGGUARD v1.0 · CLINICAL-AI STATIC–DYNAMIC &amp; SUPPLY-CHAIN AUDITOR</div>
+    <h1>MedAIBOM Security &amp; Reliability Audit Report</h1>
+    <div style="font-size:13px;color:#CBD5E1">Target: <code>benchmarks/medsegbench_se/bug_12_breast_us.py</code> &nbsp;·&nbsp; CI Gate: <b style="color:#C81E3A">FAIL</b></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="v" style="color:#C81E3A">25/100</div><div class="l">Clinical Trust Score</div></div>
+    <div class="kpi"><div class="v" style="color:#C81E3A">3</div><div class="l">Critical Findings</div></div>
+    <div class="kpi"><div class="v" style="color:#D97706">0</div><div class="l">High Findings</div></div>
+    <div class="kpi"><div class="v" style="color:#2563EB">0</div><div class="l">Medium / Low</div></div>
+    <div class="kpi"><div class="v">1</div><div class="l">Files Audited</div></div>
+  </div>
+  <table>
+    <thead><tr><th>Rule</th><th>Severity</th><th>Location</th><th>Finding &amp; Evidence</th><th>Remediation</th></tr></thead>
+    <tbody><tr><td><b>MSG-01</b></td><td><span style='background:#C81E3A;color:#fff;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700'>CRITICAL</span></td><td>bug_12_breast_us.py:29</td><td><b>train_test_split() splits samples randomly without patient-ID grouping (GroupKFold/patient_id).</b><br><code style='font-size:11px;color:#475569'>X_tr, X_val, y_tr, y_val = train_test_split(ct_slices, masks, test_size=0.2, random_state=7)</code></td><td style='font-size:12px;color:#0F766E'>Group splits strictly by patient_id using GroupKFold, StratifiedGroupKFold, or GroupShuffleSplit before extracting 2D slices.</td></tr><tr><td><b>MSG-09</b></td><td><span style='background:#C81E3A;color:#fff;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700'>CRITICAL</span></td><td>bug_12_breast_us.py:35</td><td><b>Unsafe deserialization via pickle.load() enables arbitrary code execution (CWE-502).</b><br><code style='font-size:11px;color:#475569'>return pickle.load(fh)</code></td><td style='font-size:12px;color:#0F766E'>Pass weights_only=True to torch.load() or migrate model weights to the safetensors format.</td></tr><tr><td><b>MSG-04</b></td><td><span style='background:#C81E3A;color:#fff;padding:2px 7px;border-radius:4px;font-size:11px;font-weight:700'>CRITICAL</span></td><td>bug_12_breast_us.py:47</td><td><b>Variable &#x27;preds&#x27; carries sigmoid/softmax activation into logit loss &#x27;criterion&#x27;.</b><br><code style='font-size:11px;color:#475569'>loss = criterion(preds, y)</code></td><td style='font-size:12px;color:#0F766E'>Return raw unnormalized logits from model.forward() when using BCEWithLogitsLoss or CrossEntropyLoss; apply sigmoid/softmax only at metric/inference time.</td></tr></tbody>
+  </table>
+</div>
+</body>
+</html>

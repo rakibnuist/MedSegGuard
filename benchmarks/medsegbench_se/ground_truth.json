@@ -1,0 +1,590 @@
+[
+  {
+    "file": "bug_01_brain_mri.py",
+    "category": "defective",
+    "modality": "Brain Tumor MRI (BraTS-style)",
+    "expected_rules": [
+      "MSG-02",
+      "MSG-05",
+      "MSG-11"
+    ],
+    "loc": 55
+  },
+  {
+    "file": "bug_02_liver_ct.py",
+    "category": "defective",
+    "modality": "Abdominal Liver CT (LiTS-style)",
+    "expected_rules": [
+      "MSG-03",
+      "MSG-06",
+      "MSG-10"
+    ],
+    "loc": 38
+  },
+  {
+    "file": "bug_03_skin_derm.py",
+    "category": "defective",
+    "modality": "Skin Lesion Dermoscopy (ISIC-style)",
+    "expected_rules": [
+      "MSG-07",
+      "MSG-08",
+      "MSG-12"
+    ],
+    "loc": 41
+  },
+  {
+    "file": "bug_04_colon_polyp.py",
+    "category": "defective",
+    "modality": "Colon Polyp Endoscopy (Kvasir-style)",
+    "expected_rules": [
+      "MSG-01",
+      "MSG-02",
+      "MSG-06",
+      "MSG-09"
+    ],
+    "loc": 39
+  },
+  {
+    "file": "bug_05_retinal_fundus.py",
+    "category": "defective",
+    "modality": "Retinal Vessel Fundus (DRIVE-style)",
+    "expected_rules": [
+      "MSG-04",
+      "MSG-05",
+      "MSG-11",
+      "MSG-12"
+    ],
+    "loc": 49
+  },
+  {
+    "file": "bug_06_breast_us.py",
+    "category": "defective",
+    "modality": "Breast Ultrasound (BUSI-style)",
+    "expected_rules": [
+      "MSG-03",
+      "MSG-07",
+      "MSG-08",
+      "MSG-10"
+    ],
+    "loc": 52
+  },
+  {
+    "file": "bug_07_brain_mri.py",
+    "category": "defective",
+    "modality": "Brain Tumor MRI (BraTS-style)",
+    "expected_rules": [
+      "MSG-01",
+      "MSG-05",
+      "MSG-09",
+      "MSG-11"
+    ],
+    "loc": 56
+  },
+  {
+    "file": "bug_08_liver_ct.py",
+    "category": "defective",
+    "modality": "Abdominal Liver CT (LiTS-style)",
+    "expected_rules": [
+      "MSG-02",
+      "MSG-04",
+      "MSG-07",
+      "MSG-10"
+    ],
+    "loc": 59
+  },
+  {
+    "file": "bug_09_skin_derm.py",
+    "category": "defective",
+    "modality": "Skin Lesion Dermoscopy (ISIC-style)",
+    "expected_rules": [
+      "MSG-03",
+      "MSG-06",
+      "MSG-08",
+      "MSG-12"
+    ],
+    "loc": 47
+  },
+  {
+    "file": "bug_10_colon_polyp.py",
+    "category": "defective",
+    "modality": "Colon Polyp Endoscopy (Kvasir-style)",
+    "expected_rules": [
+      "MSG-01",
+      "MSG-04",
+      "MSG-06",
+      "MSG-11"
+    ],
+    "loc": 51
+  },
+  {
+    "file": "bug_11_retinal_fundus.py",
+    "category": "defective",
+    "modality": "Retinal Vessel Fundus (DRIVE-style)",
+    "expected_rules": [
+      "MSG-02",
+      "MSG-05",
+      "MSG-09",
+      "MSG-12"
+    ],
+    "loc": 59
+  },
+  {
+    "file": "bug_12_breast_us.py",
+    "category": "defective",
+    "modality": "Breast Ultrasound (BUSI-style)",
+    "expected_rules": [
+      "MSG-01",
+      "MSG-04",
+      "MSG-09"
+    ],
+    "loc": 51
+  },
+  {
+    "file": "bug_13_brain_mri.py",
+    "category": "defective",
+    "modality": "Brain Tumor MRI (BraTS-style)",
+    "expected_rules": [
+      "MSG-02",
+      "MSG-05",
+      "MSG-11"
+    ],
+    "loc": 55
+  },
+  {
+    "file": "bug_14_liver_ct.py",
+    "category": "defective",
+    "modality": "Abdominal Liver CT (LiTS-style)",
+    "expected_rules": [
+      "MSG-03",
+      "MSG-06",
+      "MSG-10"
+    ],
+    "loc": 38
+  },
+  {
+    "file": "bug_15_skin_derm.py",
+    "category": "defective",
+    "modality": "Skin Lesion Dermoscopy (ISIC-style)",
+    "expected_rules": [
+      "MSG-07",
+      "MSG-08",
+      "MSG-12"
+    ],
+    "loc": 41
+  },
+  {
+    "file": "bug_16_colon_polyp.py",
+    "category": "defective",
+    "modality": "Colon Polyp Endoscopy (Kvasir-style)",
+    "expected_rules": [
+      "MSG-01",
+      "MSG-02",
+      "MSG-06",
+      "MSG-09"
+    ],
+    "loc": 39
+  },
+  {
+    "file": "bug_17_retinal_fundus.py",
+    "category": "defective",
+    "modality": "Retinal Vessel Fundus (DRIVE-style)",
+    "expected_rules": [
+      "MSG-04",
+      "MSG-05",
+      "MSG-11",
+      "MSG-12"
+    ],
+    "loc": 49
+  },
+  {
+    "file": "bug_18_breast_us.py",
+    "category": "defective",
+    "modality": "Breast Ultrasound (BUSI-style)",
+    "expected_rules": [
+      "MSG-03",
+      "MSG-07",
+      "MSG-08",
+      "MSG-10"
+    ],
+    "loc": 52
+  },
+  {
+    "file": "bug_19_brain_mri.py",
+    "category": "defective",
+    "modality": "Brain Tumor MRI (BraTS-style)",
+    "expected_rules": [
+      "MSG-01",
+      "MSG-05",
+      "MSG-09",
+      "MSG-11"
+    ],
+    "loc": 56
+  },
+  {
+    "file": "bug_20_liver_ct.py",
+    "category": "defective",
+    "modality": "Abdominal Liver CT (LiTS-style)",
+    "expected_rules": [
+      "MSG-02",
+      "MSG-04",
+      "MSG-07",
+      "MSG-10"
+    ],
+    "loc": 59
+  },
+  {
+    "file": "bug_21_skin_derm.py",
+    "category": "defective",
+    "modality": "Skin Lesion Dermoscopy (ISIC-style)",
+    "expected_rules": [
+      "MSG-03",
+      "MSG-06",
+      "MSG-08",
+      "MSG-12"
+    ],
+    "loc": 47
+  },
+  {
+    "file": "bug_22_colon_polyp.py",
+    "category": "defective",
+    "modality": "Colon Polyp Endoscopy (Kvasir-style)",
+    "expected_rules": [
+      "MSG-01",
+      "MSG-04",
+      "MSG-06",
+      "MSG-11"
+    ],
+    "loc": 51
+  },
+  {
+    "file": "bug_23_retinal_fundus.py",
+    "category": "defective",
+    "modality": "Retinal Vessel Fundus (DRIVE-style)",
+    "expected_rules": [
+      "MSG-02",
+      "MSG-05",
+      "MSG-09",
+      "MSG-12"
+    ],
+    "loc": 59
+  },
+  {
+    "file": "bug_24_breast_us.py",
+    "category": "defective",
+    "modality": "Breast Ultrasound (BUSI-style)",
+    "expected_rules": [
+      "MSG-01",
+      "MSG-04",
+      "MSG-09"
+    ],
+    "loc": 51
+  },
+  {
+    "file": "bug_25_brain_mri.py",
+    "category": "defective",
+    "modality": "Brain Tumor MRI (BraTS-style)",
+    "expected_rules": [
+      "MSG-02",
+      "MSG-05",
+      "MSG-11"
+    ],
+    "loc": 55
+  },
+  {
+    "file": "bug_26_liver_ct.py",
+    "category": "defective",
+    "modality": "Abdominal Liver CT (LiTS-style)",
+    "expected_rules": [
+      "MSG-03",
+      "MSG-06",
+      "MSG-10"
+    ],
+    "loc": 38
+  },
+  {
+    "file": "bug_27_skin_derm.py",
+    "category": "defective",
+    "modality": "Skin Lesion Dermoscopy (ISIC-style)",
+    "expected_rules": [
+      "MSG-07",
+      "MSG-08",
+      "MSG-12"
+    ],
+    "loc": 41
+  },
+  {
+    "file": "bug_28_colon_polyp.py",
+    "category": "defective",
+    "modality": "Colon Polyp Endoscopy (Kvasir-style)",
+    "expected_rules": [
+      "MSG-01",
+      "MSG-02",
+      "MSG-06",
+      "MSG-09"
+    ],
+    "loc": 39
+  },
+  {
+    "file": "bug_29_retinal_fundus.py",
+    "category": "defective",
+    "modality": "Retinal Vessel Fundus (DRIVE-style)",
+    "expected_rules": [
+      "MSG-04",
+      "MSG-05",
+      "MSG-11",
+      "MSG-12"
+    ],
+    "loc": 49
+  },
+  {
+    "file": "bug_30_breast_us.py",
+    "category": "defective",
+    "modality": "Breast Ultrasound (BUSI-style)",
+    "expected_rules": [
+      "MSG-03",
+      "MSG-07",
+      "MSG-08",
+      "MSG-10"
+    ],
+    "loc": 52
+  },
+  {
+    "file": "bug_31_brain_mri.py",
+    "category": "defective",
+    "modality": "Brain Tumor MRI (BraTS-style)",
+    "expected_rules": [
+      "MSG-01",
+      "MSG-05",
+      "MSG-09",
+      "MSG-11"
+    ],
+    "loc": 56
+  },
+  {
+    "file": "bug_32_liver_ct.py",
+    "category": "defective",
+    "modality": "Abdominal Liver CT (LiTS-style)",
+    "expected_rules": [
+      "MSG-02",
+      "MSG-04",
+      "MSG-07",
+      "MSG-10"
+    ],
+    "loc": 59
+  },
+  {
+    "file": "bug_33_skin_derm.py",
+    "category": "defective",
+    "modality": "Skin Lesion Dermoscopy (ISIC-style)",
+    "expected_rules": [
+      "MSG-03",
+      "MSG-06",
+      "MSG-08",
+      "MSG-12"
+    ],
+    "loc": 47
+  },
+  {
+    "file": "bug_34_colon_polyp.py",
+    "category": "defective",
+    "modality": "Colon Polyp Endoscopy (Kvasir-style)",
+    "expected_rules": [
+      "MSG-01",
+      "MSG-04",
+      "MSG-06",
+      "MSG-11"
+    ],
+    "loc": 52
+  },
+  {
+    "file": "bug_35_retinal_fundus.py",
+    "category": "defective",
+    "modality": "Retinal Vessel Fundus (DRIVE-style)",
+    "expected_rules": [
+      "MSG-02",
+      "MSG-05",
+      "MSG-09",
+      "MSG-12"
+    ],
+    "loc": 62
+  },
+  {
+    "file": "bug_36_breast_us.py",
+    "category": "defective",
+    "modality": "Breast Ultrasound (BUSI-style)",
+    "expected_rules": [
+      "MSG-01",
+      "MSG-04",
+      "MSG-09"
+    ],
+    "loc": 51
+  },
+  {
+    "file": "clean_01_brain_mri.py",
+    "category": "clean_hard_negative",
+    "modality": "Brain Tumor MRI (BraTS-style)",
+    "expected_rules": [],
+    "loc": 43
+  },
+  {
+    "file": "clean_02_liver_ct.py",
+    "category": "clean_hard_negative",
+    "modality": "Abdominal Liver CT (LiTS-style)",
+    "expected_rules": [],
+    "loc": 49
+  },
+  {
+    "file": "clean_03_skin_derm.py",
+    "category": "clean_hard_negative",
+    "modality": "Skin Lesion Dermoscopy (ISIC-style)",
+    "expected_rules": [],
+    "loc": 28
+  },
+  {
+    "file": "clean_04_colon_polyp.py",
+    "category": "clean_hard_negative",
+    "modality": "Colon Polyp Endoscopy (Kvasir-style)",
+    "expected_rules": [],
+    "loc": 79
+  },
+  {
+    "file": "clean_05_retinal_fundus.py",
+    "category": "clean_hard_negative",
+    "modality": "Retinal Vessel Fundus (DRIVE-style)",
+    "expected_rules": [],
+    "loc": 43
+  },
+  {
+    "file": "clean_06_breast_us.py",
+    "category": "clean_hard_negative",
+    "modality": "Breast Ultrasound (BUSI-style)",
+    "expected_rules": [],
+    "loc": 49
+  },
+  {
+    "file": "clean_07_brain_mri.py",
+    "category": "clean_hard_negative",
+    "modality": "Brain Tumor MRI (BraTS-style)",
+    "expected_rules": [],
+    "loc": 28
+  },
+  {
+    "file": "clean_08_liver_ct.py",
+    "category": "clean_hard_negative",
+    "modality": "Abdominal Liver CT (LiTS-style)",
+    "expected_rules": [],
+    "loc": 79
+  },
+  {
+    "file": "clean_09_skin_derm.py",
+    "category": "clean_hard_negative",
+    "modality": "Skin Lesion Dermoscopy (ISIC-style)",
+    "expected_rules": [],
+    "loc": 43
+  },
+  {
+    "file": "clean_10_colon_polyp.py",
+    "category": "clean_hard_negative",
+    "modality": "Colon Polyp Endoscopy (Kvasir-style)",
+    "expected_rules": [],
+    "loc": 49
+  },
+  {
+    "file": "clean_11_retinal_fundus.py",
+    "category": "clean_hard_negative",
+    "modality": "Retinal Vessel Fundus (DRIVE-style)",
+    "expected_rules": [],
+    "loc": 28
+  },
+  {
+    "file": "clean_12_breast_us.py",
+    "category": "clean_hard_negative",
+    "modality": "Breast Ultrasound (BUSI-style)",
+    "expected_rules": [],
+    "loc": 79
+  },
+  {
+    "file": "clean_13_brain_mri.py",
+    "category": "clean_hard_negative",
+    "modality": "Brain Tumor MRI (BraTS-style)",
+    "expected_rules": [],
+    "loc": 43
+  },
+  {
+    "file": "clean_14_liver_ct.py",
+    "category": "clean_hard_negative",
+    "modality": "Abdominal Liver CT (LiTS-style)",
+    "expected_rules": [],
+    "loc": 49
+  },
+  {
+    "file": "clean_15_skin_derm.py",
+    "category": "clean_hard_negative",
+    "modality": "Skin Lesion Dermoscopy (ISIC-style)",
+    "expected_rules": [],
+    "loc": 28
+  },
+  {
+    "file": "clean_16_colon_polyp.py",
+    "category": "clean_hard_negative",
+    "modality": "Colon Polyp Endoscopy (Kvasir-style)",
+    "expected_rules": [],
+    "loc": 79
+  },
+  {
+    "file": "clean_17_retinal_fundus.py",
+    "category": "clean_hard_negative",
+    "modality": "Retinal Vessel Fundus (DRIVE-style)",
+    "expected_rules": [],
+    "loc": 43
+  },
+  {
+    "file": "clean_18_breast_us.py",
+    "category": "clean_hard_negative",
+    "modality": "Breast Ultrasound (BUSI-style)",
+    "expected_rules": [],
+    "loc": 49
+  },
+  {
+    "file": "clean_19_brain_mri.py",
+    "category": "clean_hard_negative",
+    "modality": "Brain Tumor MRI (BraTS-style)",
+    "expected_rules": [],
+    "loc": 28
+  },
+  {
+    "file": "clean_20_liver_ct.py",
+    "category": "clean_hard_negative",
+    "modality": "Abdominal Liver CT (LiTS-style)",
+    "expected_rules": [],
+    "loc": 79
+  },
+  {
+    "file": "clean_21_skin_derm.py",
+    "category": "clean_hard_negative",
+    "modality": "Skin Lesion Dermoscopy (ISIC-style)",
+    "expected_rules": [],
+    "loc": 43
+  },
+  {
+    "file": "clean_22_colon_polyp.py",
+    "category": "clean_hard_negative",
+    "modality": "Colon Polyp Endoscopy (Kvasir-style)",
+    "expected_rules": [],
+    "loc": 49
+  },
+  {
+    "file": "clean_23_retinal_fundus.py",
+    "category": "clean_hard_negative",
+    "modality": "Retinal Vessel Fundus (DRIVE-style)",
+    "expected_rules": [],
+    "loc": 28
+  },
+  {
+    "file": "clean_24_breast_us.py",
+    "category": "clean_hard_negative",
+    "modality": "Breast Ultrasound (BUSI-style)",
+    "expected_rules": [],
+    "loc": 79
+  }
+]

@@ -1,0 +1,1101 @@
+{
+  "benchmark": {
+    "benchmark": "MedSegBench-SE v1.0",
+    "total_files": 60,
+    "defective_files": 36,
+    "clean_hard_negative_files": 24,
+    "total_audit_decisions": 720,
+    "total_injected_defects": 132,
+    "total_loc": 2989,
+    "modes": {
+      "regex": {
+        "TP": 99,
+        "FP": 81,
+        "TN": 507,
+        "FN": 33,
+        "precision": 0.55,
+        "recall": 0.75,
+        "f1": 0.6346,
+        "mcc": 0.5471,
+        "fpr": 0.1378,
+        "latency_ms_per_file": 0.259,
+        "clean_control_fp_files": 24,
+        "clean_control_total": 24,
+        "per_pillar": {
+          "Clinical Data & Eval Hygiene": {
+            "TP": 24,
+            "FP": 12,
+            "TN": 135,
+            "FN": 9,
+            "precision": 0.6667,
+            "recall": 0.7273,
+            "f1": 0.6957,
+            "mcc": 0.6246,
+            "fpr": 0.0816
+          },
+          "Segmentation Semantics & Numerics": {
+            "TP": 39,
+            "FP": 24,
+            "TN": 222,
+            "FN": 15,
+            "precision": 0.619,
+            "recall": 0.7222,
+            "f1": 0.6667,
+            "mcc": 0.5892,
+            "fpr": 0.0976
+          },
+          "AI Supply-Chain Security": {
+            "TP": 21,
+            "FP": 24,
+            "TN": 75,
+            "FN": 0,
+            "precision": 0.4667,
+            "recall": 1.0,
+            "f1": 0.6364,
+            "mcc": 0.5946,
+            "fpr": 0.2424
+          },
+          "Green SE & Deployment": {
+            "TP": 15,
+            "FP": 21,
+            "TN": 75,
+            "FN": 9,
+            "precision": 0.4167,
+            "recall": 0.625,
+            "f1": 0.5,
+            "mcc": 0.3546,
+            "fpr": 0.2188
+          }
+        },
+        "per_rule": {
+          "MSG-01": {
+            "TP": 12,
+            "FP": 6,
+            "TN": 42,
+            "FN": 0,
+            "precision": 0.6667,
+            "recall": 1.0,
+            "f1": 0.8,
+            "mcc": 0.7638,
+            "fpr": 0.125
+          },
+          "MSG-02": {
+            "TP": 3,
+            "FP": 6,
+            "TN": 42,
+            "FN": 9,
+            "precision": 0.3333,
+            "recall": 0.25,
+            "f1": 0.2857,
+            "mcc": 0.14,
+            "fpr": 0.125
+          },
+          "MSG-03": {
+            "TP": 9,
+            "FP": 0,
+            "TN": 51,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-04": {
+            "TP": 12,
+            "FP": 6,
+            "TN": 42,
+            "FN": 0,
+            "precision": 0.6667,
+            "recall": 1.0,
+            "f1": 0.8,
+            "mcc": 0.7638,
+            "fpr": 0.125
+          },
+          "MSG-05": {
+            "TP": 12,
+            "FP": 0,
+            "TN": 48,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-06": {
+            "TP": 0,
+            "FP": 6,
+            "TN": 42,
+            "FN": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": -0.1667,
+            "fpr": 0.125
+          },
+          "MSG-07": {
+            "TP": 6,
+            "FP": 12,
+            "TN": 39,
+            "FN": 3,
+            "precision": 0.3333,
+            "recall": 0.6667,
+            "f1": 0.4444,
+            "mcc": 0.3361,
+            "fpr": 0.2353
+          },
+          "MSG-08": {
+            "TP": 9,
+            "FP": 0,
+            "TN": 51,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-09": {
+            "TP": 12,
+            "FP": 12,
+            "TN": 36,
+            "FN": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "f1": 0.6667,
+            "mcc": 0.6124,
+            "fpr": 0.25
+          },
+          "MSG-10": {
+            "TP": 9,
+            "FP": 12,
+            "TN": 39,
+            "FN": 0,
+            "precision": 0.4286,
+            "recall": 1.0,
+            "f1": 0.6,
+            "mcc": 0.5725,
+            "fpr": 0.2353
+          },
+          "MSG-11": {
+            "TP": 3,
+            "FP": 21,
+            "TN": 27,
+            "FN": 9,
+            "precision": 0.125,
+            "recall": 0.25,
+            "f1": 0.1667,
+            "mcc": -0.1531,
+            "fpr": 0.4375
+          },
+          "MSG-12": {
+            "TP": 12,
+            "FP": 0,
+            "TN": 48,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          }
+        }
+      },
+      "security_only": {
+        "TP": 21,
+        "FP": 0,
+        "TN": 588,
+        "FN": 111,
+        "precision": 1.0,
+        "recall": 0.1591,
+        "f1": 0.2745,
+        "mcc": 0.3658,
+        "fpr": 0.0,
+        "latency_ms_per_file": 1.581,
+        "clean_control_fp_files": 0,
+        "clean_control_total": 24,
+        "per_pillar": {
+          "Clinical Data & Eval Hygiene": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 147,
+            "FN": 33,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "fpr": 0.0
+          },
+          "Segmentation Semantics & Numerics": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 246,
+            "FN": 54,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "fpr": 0.0
+          },
+          "AI Supply-Chain Security": {
+            "TP": 21,
+            "FP": 0,
+            "TN": 99,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "Green SE & Deployment": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 96,
+            "FN": 24,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "fpr": 0.0
+          }
+        },
+        "per_rule": {
+          "MSG-01": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 48,
+            "FN": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "fpr": 0.0
+          },
+          "MSG-02": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 48,
+            "FN": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "fpr": 0.0
+          },
+          "MSG-03": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 51,
+            "FN": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "fpr": 0.0
+          },
+          "MSG-04": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 48,
+            "FN": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "fpr": 0.0
+          },
+          "MSG-05": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 48,
+            "FN": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "fpr": 0.0
+          },
+          "MSG-06": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 48,
+            "FN": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "fpr": 0.0
+          },
+          "MSG-07": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 51,
+            "FN": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "fpr": 0.0
+          },
+          "MSG-08": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 51,
+            "FN": 9,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "fpr": 0.0
+          },
+          "MSG-09": {
+            "TP": 12,
+            "FP": 0,
+            "TN": 48,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-10": {
+            "TP": 9,
+            "FP": 0,
+            "TN": 51,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-11": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 48,
+            "FN": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "fpr": 0.0
+          },
+          "MSG-12": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 48,
+            "FN": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "fpr": 0.0
+          }
+        }
+      },
+      "ast_syntax": {
+        "TP": 99,
+        "FP": 6,
+        "TN": 582,
+        "FN": 33,
+        "precision": 0.9429,
+        "recall": 0.75,
+        "f1": 0.8354,
+        "mcc": 0.8111,
+        "fpr": 0.0102,
+        "latency_ms_per_file": 1.857,
+        "clean_control_fp_files": 6,
+        "clean_control_total": 24,
+        "per_pillar": {
+          "Clinical Data & Eval Hygiene": {
+            "TP": 24,
+            "FP": 6,
+            "TN": 141,
+            "FN": 9,
+            "precision": 0.8,
+            "recall": 0.7273,
+            "f1": 0.7619,
+            "mcc": 0.7127,
+            "fpr": 0.0408
+          },
+          "Segmentation Semantics & Numerics": {
+            "TP": 39,
+            "FP": 0,
+            "TN": 246,
+            "FN": 15,
+            "precision": 1.0,
+            "recall": 0.7222,
+            "f1": 0.8387,
+            "mcc": 0.8251,
+            "fpr": 0.0
+          },
+          "AI Supply-Chain Security": {
+            "TP": 21,
+            "FP": 0,
+            "TN": 99,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "Green SE & Deployment": {
+            "TP": 15,
+            "FP": 0,
+            "TN": 96,
+            "FN": 9,
+            "precision": 1.0,
+            "recall": 0.625,
+            "f1": 0.7692,
+            "mcc": 0.7559,
+            "fpr": 0.0
+          }
+        },
+        "per_rule": {
+          "MSG-01": {
+            "TP": 12,
+            "FP": 0,
+            "TN": 48,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-02": {
+            "TP": 3,
+            "FP": 6,
+            "TN": 42,
+            "FN": 9,
+            "precision": 0.3333,
+            "recall": 0.25,
+            "f1": 0.2857,
+            "mcc": 0.14,
+            "fpr": 0.125
+          },
+          "MSG-03": {
+            "TP": 9,
+            "FP": 0,
+            "TN": 51,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-04": {
+            "TP": 0,
+            "FP": 0,
+            "TN": 48,
+            "FN": 12,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "mcc": 0.0,
+            "fpr": 0.0
+          },
+          "MSG-05": {
+            "TP": 12,
+            "FP": 0,
+            "TN": 48,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-06": {
+            "TP": 12,
+            "FP": 0,
+            "TN": 48,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-07": {
+            "TP": 6,
+            "FP": 0,
+            "TN": 51,
+            "FN": 3,
+            "precision": 1.0,
+            "recall": 0.6667,
+            "f1": 0.8,
+            "mcc": 0.7935,
+            "fpr": 0.0
+          },
+          "MSG-08": {
+            "TP": 9,
+            "FP": 0,
+            "TN": 51,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-09": {
+            "TP": 12,
+            "FP": 0,
+            "TN": 48,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-10": {
+            "TP": 9,
+            "FP": 0,
+            "TN": 51,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-11": {
+            "TP": 3,
+            "FP": 0,
+            "TN": 48,
+            "FN": 9,
+            "precision": 1.0,
+            "recall": 0.25,
+            "f1": 0.4,
+            "mcc": 0.4588,
+            "fpr": 0.0
+          },
+          "MSG-12": {
+            "TP": 12,
+            "FP": 0,
+            "TN": 48,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          }
+        }
+      },
+      "full": {
+        "TP": 129,
+        "FP": 0,
+        "TN": 588,
+        "FN": 3,
+        "precision": 1.0,
+        "recall": 0.9773,
+        "f1": 0.9885,
+        "mcc": 0.9861,
+        "fpr": 0.0,
+        "latency_ms_per_file": 1.703,
+        "clean_control_fp_files": 0,
+        "clean_control_total": 24,
+        "per_pillar": {
+          "Clinical Data & Eval Hygiene": {
+            "TP": 32,
+            "FP": 0,
+            "TN": 147,
+            "FN": 1,
+            "precision": 1.0,
+            "recall": 0.9697,
+            "f1": 0.9846,
+            "mcc": 0.9814,
+            "fpr": 0.0
+          },
+          "Segmentation Semantics & Numerics": {
+            "TP": 53,
+            "FP": 0,
+            "TN": 246,
+            "FN": 1,
+            "precision": 1.0,
+            "recall": 0.9815,
+            "f1": 0.9907,
+            "mcc": 0.9887,
+            "fpr": 0.0
+          },
+          "AI Supply-Chain Security": {
+            "TP": 21,
+            "FP": 0,
+            "TN": 99,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "Green SE & Deployment": {
+            "TP": 23,
+            "FP": 0,
+            "TN": 96,
+            "FN": 1,
+            "precision": 1.0,
+            "recall": 0.9583,
+            "f1": 0.9787,
+            "mcc": 0.9739,
+            "fpr": 0.0
+          }
+        },
+        "per_rule": {
+          "MSG-01": {
+            "TP": 12,
+            "FP": 0,
+            "TN": 48,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-02": {
+            "TP": 11,
+            "FP": 0,
+            "TN": 48,
+            "FN": 1,
+            "precision": 1.0,
+            "recall": 0.9167,
+            "f1": 0.9565,
+            "mcc": 0.9476,
+            "fpr": 0.0
+          },
+          "MSG-03": {
+            "TP": 9,
+            "FP": 0,
+            "TN": 51,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-04": {
+            "TP": 11,
+            "FP": 0,
+            "TN": 48,
+            "FN": 1,
+            "precision": 1.0,
+            "recall": 0.9167,
+            "f1": 0.9565,
+            "mcc": 0.9476,
+            "fpr": 0.0
+          },
+          "MSG-05": {
+            "TP": 12,
+            "FP": 0,
+            "TN": 48,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-06": {
+            "TP": 12,
+            "FP": 0,
+            "TN": 48,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-07": {
+            "TP": 9,
+            "FP": 0,
+            "TN": 51,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-08": {
+            "TP": 9,
+            "FP": 0,
+            "TN": 51,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-09": {
+            "TP": 12,
+            "FP": 0,
+            "TN": 48,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-10": {
+            "TP": 9,
+            "FP": 0,
+            "TN": 51,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          },
+          "MSG-11": {
+            "TP": 11,
+            "FP": 0,
+            "TN": 48,
+            "FN": 1,
+            "precision": 1.0,
+            "recall": 0.9167,
+            "f1": 0.9565,
+            "mcc": 0.9476,
+            "fpr": 0.0
+          },
+          "MSG-12": {
+            "TP": 12,
+            "FP": 0,
+            "TN": 48,
+            "FN": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "mcc": 1.0,
+            "fpr": 0.0
+          }
+        }
+      }
+    },
+    "mcnemar_tests": {
+      "full_vs_regex": {
+        "full_only_correct": 112,
+        "baseline_only_correct": 1,
+        "p_value": 2.195560136601449e-32
+      },
+      "full_vs_security_only": {
+        "full_only_correct": 108,
+        "baseline_only_correct": 0,
+        "p_value": 6.162975822039155e-33
+      },
+      "full_vs_ast_syntax": {
+        "full_only_correct": 36,
+        "baseline_only_correct": 0,
+        "p_value": 2.9103830456733704e-11
+      }
+    }
+  },
+  "clinical_gpu": {
+    "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "clinical_conditions": {
+      "clean_patient_split": {
+        "val_dice_mean": 0.6134,
+        "val_dice_std": 0.0746,
+        "unseen_patient_test_dice_mean": 0.6716,
+        "unseen_patient_test_dice_std": 0.0428,
+        "val_minus_test_gap_mean": -0.0582,
+        "val_minus_test_gap_std": 0.0372,
+        "test_brier_mean": 0.0139,
+        "test_brier_std": 0.0012,
+        "unsmoothed_nan_rate_mean": 0.1065,
+        "unsmoothed_nan_rate_std": 0.0342,
+        "runs": [
+          {
+            "val_dice": 0.705,
+            "unseen_patient_test_dice": 0.7312,
+            "val_minus_test_gap": -0.0262,
+            "test_brier": 0.0151,
+            "unsmoothed_nan_rate": 0.1111
+          },
+          {
+            "val_dice": 0.6128,
+            "unseen_patient_test_dice": 0.6508,
+            "val_minus_test_gap": -0.038,
+            "test_brier": 0.0144,
+            "unsmoothed_nan_rate": 0.0625
+          },
+          {
+            "val_dice": 0.5223,
+            "unseen_patient_test_dice": 0.6327,
+            "val_minus_test_gap": -0.1104,
+            "test_brier": 0.0123,
+            "unsmoothed_nan_rate": 0.1458
+          }
+        ]
+      },
+      "leaky_slice_split_msg01": {
+        "val_dice_mean": 0.6569,
+        "val_dice_std": 0.0544,
+        "unseen_patient_test_dice_mean": 0.5406,
+        "unseen_patient_test_dice_std": 0.0278,
+        "val_minus_test_gap_mean": 0.1164,
+        "val_minus_test_gap_std": 0.0273,
+        "test_brier_mean": 0.0136,
+        "test_brier_std": 0.0001,
+        "unsmoothed_nan_rate_mean": 0.0996,
+        "unsmoothed_nan_rate_std": 0.0342,
+        "runs": [
+          {
+            "val_dice": 0.7339,
+            "unseen_patient_test_dice": 0.5794,
+            "val_minus_test_gap": 0.1545,
+            "test_brier": 0.0137,
+            "unsmoothed_nan_rate": 0.0556
+          },
+          {
+            "val_dice": 0.6189,
+            "unseen_patient_test_dice": 0.516,
+            "val_minus_test_gap": 0.1029,
+            "test_brier": 0.0134,
+            "unsmoothed_nan_rate": 0.1042
+          },
+          {
+            "val_dice": 0.618,
+            "unseen_patient_test_dice": 0.5263,
+            "val_minus_test_gap": 0.0918,
+            "test_brier": 0.0137,
+            "unsmoothed_nan_rate": 0.1389
+          }
+        ]
+      },
+      "double_sigmoid_msg04": {
+        "val_dice_mean": 0.0587,
+        "val_dice_std": 0.009,
+        "unseen_patient_test_dice_mean": 0.0567,
+        "unseen_patient_test_dice_std": 0.0,
+        "val_minus_test_gap_mean": 0.002,
+        "val_minus_test_gap_std": 0.009,
+        "test_brier_mean": 0.2494,
+        "test_brier_std": 0.0001,
+        "unsmoothed_nan_rate_mean": 0.0,
+        "unsmoothed_nan_rate_std": 0.0,
+        "runs": [
+          {
+            "val_dice": 0.0475,
+            "unseen_patient_test_dice": 0.0567,
+            "val_minus_test_gap": -0.0092,
+            "test_brier": 0.2492,
+            "unsmoothed_nan_rate": 0.0
+          },
+          {
+            "val_dice": 0.0695,
+            "unseen_patient_test_dice": 0.0567,
+            "val_minus_test_gap": 0.0128,
+            "test_brier": 0.2494,
+            "unsmoothed_nan_rate": 0.0
+          },
+          {
+            "val_dice": 0.059,
+            "unseen_patient_test_dice": 0.0567,
+            "val_minus_test_gap": 0.0023,
+            "test_brier": 0.2495,
+            "unsmoothed_nan_rate": 0.0
+          }
+        ]
+      }
+    },
+    "autograd_leak_msg11": {
+      "steps_planned": 24,
+      "clean_vram_mb_trace": [
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88,
+        7.88
+      ],
+      "leaky_vram_mb_trace": [
+        162.64,
+        317.41,
+        472.18,
+        626.94,
+        781.71,
+        936.47,
+        1091.24,
+        1246.0,
+        1400.77,
+        1555.54,
+        1710.3,
+        1865.07,
+        2019.83,
+        2174.6,
+        2329.36,
+        2484.13,
+        2638.89,
+        2793.66,
+        2948.43,
+        3103.19,
+        3257.96,
+        3412.72,
+        3567.49
+      ],
+      "clean_final_mb": 7.88,
+      "leaky_peak_mb": 3567.49,
+      "leaky_oom_step": 24,
+      "vram_inflation_ratio": 452.73
+    },
+    "green_profiling_msg12": {
+      "res_128_fp32": {
+        "device": "cuda",
+        "precision": "FP32",
+        "params_m": 1.926,
+        "mean_latency_ms": 45.567,
+        "throughput_slices_per_sec": 175.6,
+        "peak_vram_mb": 351.89,
+        "est_energy_j_per_1k_slices": 427.19
+      },
+      "res_128_amp": {
+        "device": "cuda",
+        "precision": "AMP-FP16",
+        "params_m": 1.926,
+        "mean_latency_ms": 23.713,
+        "throughput_slices_per_sec": 337.4,
+        "peak_vram_mb": 191.96,
+        "est_energy_j_per_1k_slices": 222.31
+      },
+      "res_256_fp32": {
+        "device": "cuda",
+        "precision": "FP32",
+        "params_m": 1.926,
+        "mean_latency_ms": 161.627,
+        "throughput_slices_per_sec": 49.5,
+        "peak_vram_mb": 1377.43,
+        "est_energy_j_per_1k_slices": 1515.25
+      },
+      "res_256_amp": {
+        "device": "cuda",
+        "precision": "AMP-FP16",
+        "params_m": 1.926,
+        "mean_latency_ms": 88.895,
+        "throughput_slices_per_sec": 90.0,
+        "peak_vram_mb": 728.99,
+        "est_energy_j_per_1k_slices": 833.39
+      }
+    },
+    "dynamic_oracle": {
+      "clean_model": [
+        {
+          "check_name": "Deterministic Inference Repeatability",
+          "passed": true,
+          "metric_value": 0.0,
+          "threshold": "< 1e-6",
+          "detail": "Verifies identical outputs across repeated eval() passes (catches active Dropout / stochastic layers)."
+        },
+        {
+          "check_name": "Logit-Loss Activation Contract (MSG-04 Oracle)",
+          "passed": true,
+          "metric_value": 1.7439,
+          "threshold": "span > 1.0 (unbounded logits)",
+          "detail": "Saturation probe range=[-0.289, 1.455]; loss=BCEWithLogitsLoss."
+        },
+        {
+          "check_name": "Metamorphic Flip Stability (L1 Drift)",
+          "passed": true,
+          "metric_value": 0.00245,
+          "threshold": "< 0.25 mean prob drift",
+          "detail": "Measures segmentation mask consistency under clinical horizontal reflection."
+        },
+        {
+          "check_name": "Empty-Slice Numerical & Gradient Stability",
+          "passed": true,
+          "metric_value": 0.7881399989128113,
+          "threshold": "finite loss & gradients",
+          "detail": "Ensures lesion-free negative clinical slices produce finite loss without NaN collapse."
+        },
+        {
+          "check_name": "Gradient-Flow Liveness Across Layers",
+          "passed": true,
+          "metric_value": 1.0,
+          "threshold": ">= 0.90 active param tensors",
+          "detail": "100% of trainable parameter tensors received non-zero gradients."
+        }
+      ],
+      "buggy_sigmoid_model": [
+        {
+          "check_name": "Deterministic Inference Repeatability",
+          "passed": true,
+          "metric_value": 0.0,
+          "threshold": "< 1e-6",
+          "detail": "Verifies identical outputs across repeated eval() passes (catches active Dropout / stochastic layers)."
+        },
+        {
+          "check_name": "Logit-Loss Activation Contract (MSG-04 Oracle)",
+          "passed": false,
+          "metric_value": 0.3825,
+          "threshold": "span > 1.0 (unbounded logits)",
+          "detail": "Saturation probe range=[0.428, 0.811]; loss=BCEWithLogitsLoss."
+        },
+        {
+          "check_name": "Metamorphic Flip Stability (L1 Drift)",
+          "passed": true,
+          "metric_value": 0.00245,
+          "threshold": "< 0.25 mean prob drift",
+          "detail": "Measures segmentation mask consistency under clinical horizontal reflection."
+        },
+        {
+          "check_name": "Empty-Slice Numerical & Gradient Stability",
+          "passed": true,
+          "metric_value": 0.9965734481811523,
+          "threshold": "finite loss & gradients",
+          "detail": "Ensures lesion-free negative clinical slices produce finite loss without NaN collapse."
+        },
+        {
+          "check_name": "Gradient-Flow Liveness Across Layers",
+          "passed": true,
+          "metric_value": 1.0,
+          "threshold": ">= 0.90 active param tensors",
+          "detail": "100% of trainable parameter tensors received non-zero gradients."
+        }
+      ]
+    },
+    "wild_codebase_audit": {
+      "target": "medical-seg-nas-repo/scripts (45 Python files)",
+      "files_scanned": 45,
+      "total_loc": 19376,
+      "elapsed_ms": 1145.54,
+      "loc_per_sec": 16914.2,
+      "total_findings": 9,
+      "by_rule": {
+        "MSG-08": 1,
+        "MSG-09": 8
+      },
+      "trust_score": 0
+    }
+  }
+}

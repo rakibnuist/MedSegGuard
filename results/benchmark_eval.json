@@ -1,0 +1,804 @@
+{
+  "benchmark": "MedSegBench-SE v1.0",
+  "total_files": 60,
+  "defective_files": 36,
+  "clean_hard_negative_files": 24,
+  "total_audit_decisions": 720,
+  "total_injected_defects": 132,
+  "total_loc": 2989,
+  "modes": {
+    "regex": {
+      "TP": 99,
+      "FP": 81,
+      "TN": 507,
+      "FN": 33,
+      "precision": 0.55,
+      "recall": 0.75,
+      "f1": 0.6346,
+      "mcc": 0.5471,
+      "fpr": 0.1378,
+      "latency_ms_per_file": 0.259,
+      "clean_control_fp_files": 24,
+      "clean_control_total": 24,
+      "per_pillar": {
+        "Clinical Data & Eval Hygiene": {
+          "TP": 24,
+          "FP": 12,
+          "TN": 135,
+          "FN": 9,
+          "precision": 0.6667,
+          "recall": 0.7273,
+          "f1": 0.6957,
+          "mcc": 0.6246,
+          "fpr": 0.0816
+        },
+        "Segmentation Semantics & Numerics": {
+          "TP": 39,
+          "FP": 24,
+          "TN": 222,
+          "FN": 15,
+          "precision": 0.619,
+          "recall": 0.7222,
+          "f1": 0.6667,
+          "mcc": 0.5892,
+          "fpr": 0.0976
+        },
+        "AI Supply-Chain Security": {
+          "TP": 21,
+          "FP": 24,
+          "TN": 75,
+          "FN": 0,
+          "precision": 0.4667,
+          "recall": 1.0,
+          "f1": 0.6364,
+          "mcc": 0.5946,
+          "fpr": 0.2424
+        },
+        "Green SE & Deployment": {
+          "TP": 15,
+          "FP": 21,
+          "TN": 75,
+          "FN": 9,
+          "precision": 0.4167,
+          "recall": 0.625,
+          "f1": 0.5,
+          "mcc": 0.3546,
+          "fpr": 0.2188
+        }
+      },
+      "per_rule": {
+        "MSG-01": {
+          "TP": 12,
+          "FP": 6,
+          "TN": 42,
+          "FN": 0,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "mcc": 0.7638,
+          "fpr": 0.125
+        },
+        "MSG-02": {
+          "TP": 3,
+          "FP": 6,
+          "TN": 42,
+          "FN": 9,
+          "precision": 0.3333,
+          "recall": 0.25,
+          "f1": 0.2857,
+          "mcc": 0.14,
+          "fpr": 0.125
+        },
+        "MSG-03": {
+          "TP": 9,
+          "FP": 0,
+          "TN": 51,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-04": {
+          "TP": 12,
+          "FP": 6,
+          "TN": 42,
+          "FN": 0,
+          "precision": 0.6667,
+          "recall": 1.0,
+          "f1": 0.8,
+          "mcc": 0.7638,
+          "fpr": 0.125
+        },
+        "MSG-05": {
+          "TP": 12,
+          "FP": 0,
+          "TN": 48,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-06": {
+          "TP": 0,
+          "FP": 6,
+          "TN": 42,
+          "FN": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": -0.1667,
+          "fpr": 0.125
+        },
+        "MSG-07": {
+          "TP": 6,
+          "FP": 12,
+          "TN": 39,
+          "FN": 3,
+          "precision": 0.3333,
+          "recall": 0.6667,
+          "f1": 0.4444,
+          "mcc": 0.3361,
+          "fpr": 0.2353
+        },
+        "MSG-08": {
+          "TP": 9,
+          "FP": 0,
+          "TN": 51,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-09": {
+          "TP": 12,
+          "FP": 12,
+          "TN": 36,
+          "FN": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6667,
+          "mcc": 0.6124,
+          "fpr": 0.25
+        },
+        "MSG-10": {
+          "TP": 9,
+          "FP": 12,
+          "TN": 39,
+          "FN": 0,
+          "precision": 0.4286,
+          "recall": 1.0,
+          "f1": 0.6,
+          "mcc": 0.5725,
+          "fpr": 0.2353
+        },
+        "MSG-11": {
+          "TP": 3,
+          "FP": 21,
+          "TN": 27,
+          "FN": 9,
+          "precision": 0.125,
+          "recall": 0.25,
+          "f1": 0.1667,
+          "mcc": -0.1531,
+          "fpr": 0.4375
+        },
+        "MSG-12": {
+          "TP": 12,
+          "FP": 0,
+          "TN": 48,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        }
+      }
+    },
+    "security_only": {
+      "TP": 21,
+      "FP": 0,
+      "TN": 588,
+      "FN": 111,
+      "precision": 1.0,
+      "recall": 0.1591,
+      "f1": 0.2745,
+      "mcc": 0.3658,
+      "fpr": 0.0,
+      "latency_ms_per_file": 1.581,
+      "clean_control_fp_files": 0,
+      "clean_control_total": 24,
+      "per_pillar": {
+        "Clinical Data & Eval Hygiene": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 147,
+          "FN": 33,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0,
+          "fpr": 0.0
+        },
+        "Segmentation Semantics & Numerics": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 246,
+          "FN": 54,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0,
+          "fpr": 0.0
+        },
+        "AI Supply-Chain Security": {
+          "TP": 21,
+          "FP": 0,
+          "TN": 99,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "Green SE & Deployment": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 96,
+          "FN": 24,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0,
+          "fpr": 0.0
+        }
+      },
+      "per_rule": {
+        "MSG-01": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 48,
+          "FN": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0,
+          "fpr": 0.0
+        },
+        "MSG-02": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 48,
+          "FN": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0,
+          "fpr": 0.0
+        },
+        "MSG-03": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 51,
+          "FN": 9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0,
+          "fpr": 0.0
+        },
+        "MSG-04": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 48,
+          "FN": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0,
+          "fpr": 0.0
+        },
+        "MSG-05": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 48,
+          "FN": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0,
+          "fpr": 0.0
+        },
+        "MSG-06": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 48,
+          "FN": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0,
+          "fpr": 0.0
+        },
+        "MSG-07": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 51,
+          "FN": 9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0,
+          "fpr": 0.0
+        },
+        "MSG-08": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 51,
+          "FN": 9,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0,
+          "fpr": 0.0
+        },
+        "MSG-09": {
+          "TP": 12,
+          "FP": 0,
+          "TN": 48,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-10": {
+          "TP": 9,
+          "FP": 0,
+          "TN": 51,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-11": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 48,
+          "FN": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0,
+          "fpr": 0.0
+        },
+        "MSG-12": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 48,
+          "FN": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0,
+          "fpr": 0.0
+        }
+      }
+    },
+    "ast_syntax": {
+      "TP": 99,
+      "FP": 6,
+      "TN": 582,
+      "FN": 33,
+      "precision": 0.9429,
+      "recall": 0.75,
+      "f1": 0.8354,
+      "mcc": 0.8111,
+      "fpr": 0.0102,
+      "latency_ms_per_file": 1.857,
+      "clean_control_fp_files": 6,
+      "clean_control_total": 24,
+      "per_pillar": {
+        "Clinical Data & Eval Hygiene": {
+          "TP": 24,
+          "FP": 6,
+          "TN": 141,
+          "FN": 9,
+          "precision": 0.8,
+          "recall": 0.7273,
+          "f1": 0.7619,
+          "mcc": 0.7127,
+          "fpr": 0.0408
+        },
+        "Segmentation Semantics & Numerics": {
+          "TP": 39,
+          "FP": 0,
+          "TN": 246,
+          "FN": 15,
+          "precision": 1.0,
+          "recall": 0.7222,
+          "f1": 0.8387,
+          "mcc": 0.8251,
+          "fpr": 0.0
+        },
+        "AI Supply-Chain Security": {
+          "TP": 21,
+          "FP": 0,
+          "TN": 99,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "Green SE & Deployment": {
+          "TP": 15,
+          "FP": 0,
+          "TN": 96,
+          "FN": 9,
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.7692,
+          "mcc": 0.7559,
+          "fpr": 0.0
+        }
+      },
+      "per_rule": {
+        "MSG-01": {
+          "TP": 12,
+          "FP": 0,
+          "TN": 48,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-02": {
+          "TP": 3,
+          "FP": 6,
+          "TN": 42,
+          "FN": 9,
+          "precision": 0.3333,
+          "recall": 0.25,
+          "f1": 0.2857,
+          "mcc": 0.14,
+          "fpr": 0.125
+        },
+        "MSG-03": {
+          "TP": 9,
+          "FP": 0,
+          "TN": 51,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-04": {
+          "TP": 0,
+          "FP": 0,
+          "TN": 48,
+          "FN": 12,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "mcc": 0.0,
+          "fpr": 0.0
+        },
+        "MSG-05": {
+          "TP": 12,
+          "FP": 0,
+          "TN": 48,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-06": {
+          "TP": 12,
+          "FP": 0,
+          "TN": 48,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-07": {
+          "TP": 6,
+          "FP": 0,
+          "TN": 51,
+          "FN": 3,
+          "precision": 1.0,
+          "recall": 0.6667,
+          "f1": 0.8,
+          "mcc": 0.7935,
+          "fpr": 0.0
+        },
+        "MSG-08": {
+          "TP": 9,
+          "FP": 0,
+          "TN": 51,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-09": {
+          "TP": 12,
+          "FP": 0,
+          "TN": 48,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-10": {
+          "TP": 9,
+          "FP": 0,
+          "TN": 51,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-11": {
+          "TP": 3,
+          "FP": 0,
+          "TN": 48,
+          "FN": 9,
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "mcc": 0.4588,
+          "fpr": 0.0
+        },
+        "MSG-12": {
+          "TP": 12,
+          "FP": 0,
+          "TN": 48,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        }
+      }
+    },
+    "full": {
+      "TP": 129,
+      "FP": 0,
+      "TN": 588,
+      "FN": 3,
+      "precision": 1.0,
+      "recall": 0.9773,
+      "f1": 0.9885,
+      "mcc": 0.9861,
+      "fpr": 0.0,
+      "latency_ms_per_file": 1.703,
+      "clean_control_fp_files": 0,
+      "clean_control_total": 24,
+      "per_pillar": {
+        "Clinical Data & Eval Hygiene": {
+          "TP": 32,
+          "FP": 0,
+          "TN": 147,
+          "FN": 1,
+          "precision": 1.0,
+          "recall": 0.9697,
+          "f1": 0.9846,
+          "mcc": 0.9814,
+          "fpr": 0.0
+        },
+        "Segmentation Semantics & Numerics": {
+          "TP": 53,
+          "FP": 0,
+          "TN": 246,
+          "FN": 1,
+          "precision": 1.0,
+          "recall": 0.9815,
+          "f1": 0.9907,
+          "mcc": 0.9887,
+          "fpr": 0.0
+        },
+        "AI Supply-Chain Security": {
+          "TP": 21,
+          "FP": 0,
+          "TN": 99,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "Green SE & Deployment": {
+          "TP": 23,
+          "FP": 0,
+          "TN": 96,
+          "FN": 1,
+          "precision": 1.0,
+          "recall": 0.9583,
+          "f1": 0.9787,
+          "mcc": 0.9739,
+          "fpr": 0.0
+        }
+      },
+      "per_rule": {
+        "MSG-01": {
+          "TP": 12,
+          "FP": 0,
+          "TN": 48,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-02": {
+          "TP": 11,
+          "FP": 0,
+          "TN": 48,
+          "FN": 1,
+          "precision": 1.0,
+          "recall": 0.9167,
+          "f1": 0.9565,
+          "mcc": 0.9476,
+          "fpr": 0.0
+        },
+        "MSG-03": {
+          "TP": 9,
+          "FP": 0,
+          "TN": 51,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-04": {
+          "TP": 11,
+          "FP": 0,
+          "TN": 48,
+          "FN": 1,
+          "precision": 1.0,
+          "recall": 0.9167,
+          "f1": 0.9565,
+          "mcc": 0.9476,
+          "fpr": 0.0
+        },
+        "MSG-05": {
+          "TP": 12,
+          "FP": 0,
+          "TN": 48,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-06": {
+          "TP": 12,
+          "FP": 0,
+          "TN": 48,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-07": {
+          "TP": 9,
+          "FP": 0,
+          "TN": 51,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-08": {
+          "TP": 9,
+          "FP": 0,
+          "TN": 51,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-09": {
+          "TP": 12,
+          "FP": 0,
+          "TN": 48,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-10": {
+          "TP": 9,
+          "FP": 0,
+          "TN": 51,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        },
+        "MSG-11": {
+          "TP": 11,
+          "FP": 0,
+          "TN": 48,
+          "FN": 1,
+          "precision": 1.0,
+          "recall": 0.9167,
+          "f1": 0.9565,
+          "mcc": 0.9476,
+          "fpr": 0.0
+        },
+        "MSG-12": {
+          "TP": 12,
+          "FP": 0,
+          "TN": 48,
+          "FN": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "mcc": 1.0,
+          "fpr": 0.0
+        }
+      }
+    }
+  },
+  "mcnemar_tests": {
+    "full_vs_regex": {
+      "full_only_correct": 112,
+      "baseline_only_correct": 1,
+      "p_value": 2.195560136601449e-32
+    },
+    "full_vs_security_only": {
+      "full_only_correct": 108,
+      "baseline_only_correct": 0,
+      "p_value": 6.162975822039155e-33
+    },
+    "full_vs_ast_syntax": {
+      "full_only_correct": 36,
+      "baseline_only_correct": 0,
+      "p_value": 2.9103830456733704e-11
+    }
+  }
+}

@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medsegguard"
+version = "1.0.0"
+description = "Static-Dynamic Program Analysis, Clinical Data-Leakage Auditing, and Supply-Chain Verification for PyTorch Medical Image Segmentation Pipelines"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+  {name = "Abdullah Al Rakib", email = "202651200012@nuist.edu.cn"}
+]
+keywords = [
+  "medical-image-segmentation",
+  "static-analysis",
+  "program-analysis",
+  "data-leakage",
+  "pytorch",
+  "aibom",
+  "software-supply-chain",
+  "metamorphic-testing",
+  "green-se"
+]
+dependencies = []
+
+[project.optional-dependencies]
+gpu = ["torch>=2.1", "numpy", "scipy", "scikit-learn", "matplotlib"]
+
+[project.scripts]
+medsegguard = "medsegguard.cli:main"
+
+[project.urls]
+Homepage = "https://rakibnuist.github.io/MedSegGuard/"
+Repository = "https://github.com/rakibnuist/MedSegGuard"
+
+[tool.setuptools.packages.find]
+include = ["medsegguard*"]

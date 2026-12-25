@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedSegGuard Live Studio — Clinical-AI Static–Dynamic &amp; Supply-Chain Auditor</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="top-stripe"><span></span><span></span><span></span></div>
+
+  <header class="hero-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">MSG</div>
+        <div>
+          <div class="brand-eyebrow">NUIST · Computer Software Progress (2026) · Open-Source Research Artifact</div>
+          <h1>MedSegGuard Live Studio</h1>
+          <p>Static–Dynamic Program Analysis, Clinical Data-Leakage Auditing &amp; MedAIBOM Verification for PyTorch Medical Image Segmentation</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="runtimePill" class="runtime-pill">
+          <span class="runtime-dot"></span>
+          <span id="runtimeText">Detecting Python runtime...</span>
+        </div>
+        <a class="btn-link primary-link" href="./assets/MedSegGuard_Final_Course_Report.pdf" target="_blank" rel="noopener">
+          10-Page IEEE Report (PDF)
+        </a>
+        <a class="btn-link" href="https://github.com/rakibnuist/MedSegGuard" target="_blank" rel="noopener">
+          GitHub Repository
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="nav-inner">
+      <button class="tab-btn active" data-tab="auditor">
+        Live Code Auditor <span class="tab-badge">12 Rules</span>
+      </button>
+      <button class="tab-btn" data-tab="oracle">
+        Dynamic Oracle &amp; Green Lab <span class="tab-badge">5 Probes + AMP</span>
+      </button>
+      <button class="tab-btn" data-tab="benchmarks">
+        Empirical Results &amp; Figures <span class="tab-badge">0.986 MCC</span>
+      </button>
+      <button class="tab-btn" data-tab="catalog">
+        Defect Taxonomy <span class="tab-badge">MSG-01..12</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="main-wrap">
+    <div id="bootBanner" class="boot-banner hidden">
+      <span id="bootBannerText">Loading in-browser Python 3.12 (Pyodide WebAssembly) to run exact MedSegGuard AST + Dataflow engine...</span>
+      <span style="font-family:var(--mono);font-size:11px;font-weight:700;">Zero-Backend Static Hosting</span>
+    </div>
+
+    <!-- ==================== TAB 1: LIVE CODE AUDITOR ==================== -->
+    <section id="tab-auditor" class="tab-panel active">
+      <div class="preset-bar">
+        <div class="preset-header">
+          <span class="section-label">Load Curated MedSegBench-SE Clinical Pipelines or Upload Your Own .py File</span>
+          <div class="toolbar-group">
+            <label class="btn btn-sm" for="fileUploadInput">Upload .py File</label>
+            <input id="fileUploadInput" type="file" accept=".py,.txt" hidden />
+            <button id="clearCodeBtn" class="btn btn-sm" type="button">Clear</button>
+          </div>
+        </div>
+        <div id="presetChips" class="preset-chips"></div>
+        <div id="presetDesc" class="preset-desc">Select a preset above or paste any PyTorch medical image segmentation script below.</div>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left: Code Editor -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">PyTorch Pipeline Source</div>
+            <div class="toolbar-group">
+              <input id="filenameInput" class="text-input" type="text" value="bug_12_breast_us.py" aria-label="Filename" style="width:190px;" />
+              <select id="modeSelect" class="select-input" aria-label="Analyzer Engine">
+                <option value="full">MedSegGuard Full (AST + Dataflow)</option>
+                <option value="ast_syntax">Ablation: AST-Syntax Only</option>
+                <option value="security_only">Baseline: Security-Only (Bandit-Style)</option>
+                <option value="regex">Baseline: Naive Regex</option>
+              </select>
+              <button id="runAuditBtn" class="btn btn-primary" type="button">Run Clinical Audit</button>
+            </div>
+          </div>
+
+          <div class="editor-shell">
+            <div id="lineGutter" class="line-gutter"></div>
+            <textarea id="codeEditor" class="code-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+          </div>
+
+          <div class="editor-footer">
+            <span id="editorStats">0 lines · 0 chars</span>
+            <span>Tip: Click any finding on the right to jump to the exact defect line · Shortcut: <code>Ctrl+Enter</code></span>
+          </div>
+        </div>
+
+        <!-- Right: Live Results + MedAIBOM -->
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Clinical Audit Verdict &amp; MedAIBOM</div>
+            <div class="toolbar-group">
+              <button id="downloadJsonBtn" class="btn btn-sm" type="button">Download MedAIBOM .json</button>
+              <button id="downloadHtmlBtn" class="btn btn-sm btn-indigo" type="button">Export HTML Report</button>
+            </div>
+          </div>
+
+          <div class="score-hero">
+            <div class="gauge-wrap">
+              <svg class="gauge-svg" width="96" height="96" viewBox="0 0 96 96">
+                <circle class="gauge-track" cx="48" cy="48" r="39"></circle>
+                <circle id="gaugeArc" class="gauge-fill" cx="48" cy="48" r="39" stroke-dasharray="245.04" stroke-dashoffset="245.04"></circle>
+              </svg>
+              <div class="gauge-center">
+                <div id="trustScoreVal" class="gauge-val">--</div>
+                <div class="gauge-sub">TRUST / 100</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="gate-row">
+                <span id="ciGatePill" class="gate-pill gate-PASS">READY</span>
+                <span id="scanMeta" style="font-family:var(--mono);font-size:11.5px;color:var(--muted);">Waiting for scan...</span>
+              </div>
+              <div class="sev-grid">
+                <div class="sev-box crit"><div id="cntCrit" class="n">0</div><div class="l">CRITICAL</div></div>
+                <div class="sev-box high"><div id="cntHigh" class="n">0</div><div class="l">HIGH</div></div>
+                <div class="sev-box med"><div id="cntMed" class="n">0</div><div class="l">MEDIUM</div></div>
+                <div class="sev-box low"><div id="cntLow" class="n">0</div><div class="l">LOW</div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-strip">
+            <div class="section-label">Live 4-Engine Ablation Comparison on Current Code (Click to Switch)</div>
+            <div id="compareGrid" class="compare-grid"></div>
+          </div>
+
+          <div class="subtabs">
+            <button class="subtab active" data-subtab="findings">Findings (<span id="findingCountBadge">0</span>)</button>
+            <button class="subtab" data-subtab="aibom">MedAIBOM JSON</button>
+            <button class="subtab" data-subtab="preview">HTML Report Preview</button>
+          </div>
+
+          <div id="subpanel-findings" class="subpanel active"></div>
+          <div id="subpanel-aibom" class="subpanel">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span class="section-label">CycloneDX-Lite Provenance &amp; Dependency Manifest</span>
+              <button id="copyJsonBtn" class="btn btn-sm" type="button">Copy JSON</button>
+            </div>
+            <pre id="aibomJsonBox" class="json-box"></pre>
+          </div>
+          <div id="subpanel-preview" class="subpanel">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+              <span class="section-label">Standalone Self-Contained HTML Dashboard</span>
+              <button id="openHtmlTabBtn" class="btn btn-sm btn-primary" type="button">Open in New Tab</button>
+            </div>
+            <iframe id="htmlPreviewFrame" title="MedAIBOM HTML Report Preview" style="width:100%;height:335px;border:1px solid var(--border);border-radius:8px;background:#fff;"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: DYNAMIC ORACLE & GREEN LAB ==================== -->
+    <section id="tab-oracle" class="tab-panel">
+      <div class="oracle-grid">
+        <div class="card" style="padding:16px;">
+          <div class="section-label" style="margin-bottom:10px;">Select PyTorch Medical Segmentation Architecture</div>
+
+          <div class="variant-card selected" data-variant="clean">
+            <h4>1. Clean MedUNet2D (Raw Logits)</h4>
+            <p>Proper linear 1×1 segmentation head returning unbounded logits for <code>BCEWithLogitsLoss</code>. Expected: <b>5/5 PASS</b>.</p>
+          </div>
+
+          <div class="variant-card" data-variant="double_sigmoid">
+            <h4>2. Buggy Double-Sigmoid MedUNet2D (MSG-04)</h4>
+            <p>Applies <code>torch.sigmoid()</code> inside <code>forward()</code> before <code>BCEWithLogitsLoss</code>. Causes −91.6% Dice collapse with zero exceptions. Expected: <b>FAIL</b>.</p>
+          </div>
+
+          <div class="variant-card" data-variant="indirect_dispatch">
+            <h4>3. Indirect-Dispatch Reflection UNet (bug_34)</h4>
+            <p>Invokes <code>self.post_ops[0](out)</code> via a list pointer to evade static intra-procedural taint—caught dynamically via ±20× extreme-input saturation! Expected: <b>FAIL</b>.</p>
+          </div>
+
+          <button id="runOracleBtn" class="btn btn-primary" style="width:100%;justify-content:center;padding:10px;" type="button">
+            Run 5-Probe PyTorch Dynamic Oracle &amp; Green Profiler
+          </button>
+
+          <div id="oracleModeHint" style="margin-top:12px;font-size:12px;color:var(--slate);background:var(--surface-alt);padding:10px;border-radius:8px;">
+            Checking runtime capability...
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title" id="oracleResultTitle">Dynamic Metamorphic Oracle &amp; Green Profiling Output</div>
+            <span id="oracleOverallPill" class="gate-pill gate-PASS">READY</span>
+          </div>
+          <div id="oracleProbesContainer" style="padding:14px 16px;">
+            <p style="color:var(--slate);font-size:13px;margin:0;">Select a model variant on the left and click <b>Run 5-Probe PyTorch Dynamic Oracle &amp; Green Profiler</b> to inspect live probe contracts and FP32 vs. AMP-FP16 energy telemetry.</p>
+          </div>
+          <div id="oracleGreenContainer" style="padding:0 16px 16px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: EMPIRICAL BENCHMARKS & PAPER ==================== -->
+    <section id="tab-benchmarks" class="tab-panel">
+      <div class="kpi-strip">
+        <div class="kpi-tile"><div class="kv" style="color:var(--teal);">0.986</div><div class="kl">MedSegBench-SE MCC</div><div class="ks">1.000 P · 0.977 R · 1.70 ms</div></div>
+        <div class="kpi-tile"><div class="kv" style="color:var(--emerald);">0 / 24</div><div class="kl">Clean-Control FPs</div><div class="ks">vs. 24/24 Regex · 6/24 AST</div></div>
+        <div class="kpi-tile crimson"><div class="kv" style="color:var(--crimson);">−91.6%</div><div class="kl">Double-Sigmoid Collapse</div><div class="ks">Dice 0.672 → 0.057 (0 err)</div></div>
+        <div class="kpi-tile amber"><div class="kv" style="color:var(--amber);">+11.6%</div><div class="kl">Fake Leakage Illusion</div><div class="ks">Val 0.657 vs. Test 0.541</div></div>
+        <div class="kpi-tile crimson"><div class="kv" style="color:var(--crimson);">452.7×</div><div class="kl">VRAM Autograd Leak</div><div class="ks">3,567 MB → RTX 3050 OOM</div></div>
+        <div class="kpi-tile indigo"><div class="kv" style="color:var(--indigo);">−45.0%</div><div class="kl">AMP-FP16 Energy Saved</div><div class="ks">1.82× speed · −47.1% VRAM</div></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Experiment 1: MedSegBench-SE Controlled Ablation (60 Files · 720 Decisions)</div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="benchTable">
+              <thead>
+                <tr><th>Analyzer Mode</th><th>Precision</th><th>Recall</th><th>Macro F1</th><th>MCC</th><th>Clean FPs</th><th>ms / file</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Experiment 2 &amp; 3: Live RTX 3050 Impact &amp; Wild Codebase Audit</div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="data-table" id="gpuTable">
+              <thead>
+                <tr><th>Condition (3 Seeds, 48 Patients)</th><th>Val Dice</th><th>Unseen Test Dice</th><th>Gap / Drop</th><th>Brier Score</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="wildSummaryBox" style="padding:12px 14px;font-size:12.5px;color:var(--slate);background:#fafcff;border-top:1px solid var(--border);"></div>
+        </div>
+      </div>
+
+      <div class="card" style="padding:16px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;background:linear-gradient(90deg,#0b1221,#162544);color:#f8fafc;">
+        <div>
+          <div class="brand-eyebrow">Full 10-Page IEEE Two-Column Course Report</div>
+          <div style="font-size:16px;font-weight:800;margin-top:2px;">MedSegGuard: Static–Dynamic Program Analysis, Clinical Data-Leakage Auditing &amp; Supply-Chain Verification</div>
+          <div style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">Abdullah Al Rakib (杜广志) · PhD Researcher (202651200012) · Nanjing University of Information Science &amp; Technology (NUIST)</div>
+        </div>
+        <a class="btn-link primary-link" href="./assets/MedSegGuard_Final_Course_Report.pdf" target="_blank" rel="noopener">Open / Download Full 10-Page PDF</a>
+      </div>
+
+      <div class="fig-grid">
+        <div class="fig-card">
+          <img src="./assets/figures/fig1_architecture.png" alt="Figure 1: MedSegGuard Architecture" data-lightbox />
+          <div class="fig-cap"><b>Figure 1:</b> End-to-end hybrid Static–Dynamic &amp; MedAIBOM verification pipeline across 4 stages.</div>
+        </div>
+        <div class="fig-card">
+          <img src="./assets/figures/fig2_benchmark_eval.png" alt="Figure 2: MedSegBench-SE Evaluation" data-lightbox />
+          <div class="fig-cap"><b>Figure 2:</b> Detection accuracy &amp; false-alarm immunity across 4 static engines on MedSegBench-SE (p = 2.91e-11).</div>
+        </div>
+        <div class="fig-card">
+          <img src="./assets/figures/fig3_clinical_impact_gpu.png" alt="Figure 3: Live RTX 3050 Clinical Impact" data-lightbox />
+          <div class="fig-cap"><b>Figure 3:</b> Quantified clinical collapse (+11.6% leakage gap, −91.6% double-sigmoid Dice) and live 452.7× VRAM OOM crash.</div>
+        </div>
+        <div class="fig-card">
+          <img src="./assets/figures/fig4_green_and_wild.png" alt="Figure 4: Green SE & Wild Audit" data-lightbox />
+          <div class="fig-cap"><b>Figure 4:</b> FP32 vs. AMP-FP16 Green SE savings (−45.0% energy, −47.1% VRAM) and 19,376-LOC wild repository audit.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 12-RULE TAXONOMY ==================== -->
+    <section id="tab-catalog" class="tab-panel">
+      <div class="preset-bar" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+        <span class="section-label">Filter 12 Silent Clinical-AI Defect Rules by Software Engineering Pillar</span>
+        <div id="pillarFilters" class="preset-chips"></div>
+      </div>
+      <div id="rulesGrid" class="rules-grid"></div>
+    </section>
+  </main>
+
+  <div id="lightboxModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <img id="lightboxImg" src="" alt="Expanded Figure" />
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <b>MedSegGuard v1.0</b> · Abdullah Al Rakib (杜广志) · School of Computer Science, Nanjing University of Information Science &amp; Technology (NUIST) · <code>202651200012@nuist.edu.cn</code>
+    </div>
+    <div>
+      Run locally with PyTorch GPU Oracle: <code>python -m medsegguard serve</code> ·
+      <a href="https://github.com/rakibnuist/MedSegGuard" target="_blank" rel="noopener">GitHub Source</a>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
