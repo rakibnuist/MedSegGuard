@@ -22,6 +22,69 @@ const MODE_META = {
   regex: { label: "Naive Regex", desc: "Lexical Baseline" },
 };
 
+const SIMPLE_STORIES = [
+  {
+    id: "leak",
+    rule: "MSG-01 · DATA LEAKAGE",
+    title: "1. The Fake Exam Score",
+    plainTitle: "Splitting 2D slices instead of whole patients fools the AI",
+    plainExplain:
+      "A single patient's MRI scan has dozens of nearly identical adjacent slices. If you randomly split slices into training and testing, the AI sees the same patient's brain in both sets—scoring high in the lab while failing on real unseen hospital patients.",
+    badCode:
+      "# BUG: Slices of the SAME patient land in both train & val!\nX_train, X_val, y_train, y_val = train_test_split(\n    mri_slices, masks, test_size=0.2\n)",
+    goodCode:
+      "# FIX: Keep every slice of a patient strictly together\ngkf = GroupKFold(n_splits=5)\ntrain_idx, val_idx = next(\n    gkf.split(mri_slices, masks, groups=patient_ids)\n)",
+    badImpact: "Measured on GPU: Fake Val Score 65.7% vs. Real New Patient 54.1% (+11.6% illusion)",
+    goodImpact: "Honest Patient Split: Reliable 67.2% Dice on unseen hospital patients",
+    presetId: "bug_12_breast_us",
+  },
+  {
+    id: "sigmoid",
+    rule: "MSG-04 · SILENT ACCURACY COLLAPSE",
+    title: "2. The Silent 92% Drop",
+    plainTitle: "Applying sigmoid() twice breaks tumor detection with ZERO error messages",
+    plainExplain:
+      "PyTorch's BCEWithLogitsLoss already applies sigmoid internally. If your neural network also calls sigmoid() at the end, the probabilities get squashed twice—training finishes normally with zero warnings, yet tumor detection collapses.",
+    badCode:
+      "# BUG: Model outputs sigmoid, AND loss applies sigmoid again!\nclass SegNet(nn.Module):\n    def forward(self, x):\n        return torch.sigmoid(self.head(x))  # <-- double squash!\nloss = nn.BCEWithLogitsLoss()(model(x), mask)",
+    goodCode:
+      "# FIX: Return raw logits during training; apply sigmoid only for display\nclass SegNet(nn.Module):\n    def forward(self, x):\n        return self.head(x)  # <-- raw unbounded logits\nloss = nn.BCEWithLogitsLoss()(model(x), mask)",
+    badImpact: "Measured on GPU: Tumor Dice crashes 67.2% → 5.7% (−91.6% collapse, 0 Python errors!)",
+    goodImpact: "Caught statically in <2 ms AND dynamically by our 5-probe Stress Test",
+    presetId: "bug_05_retinal_fundus",
+  },
+  {
+    id: "rce",
+    rule: "MSG-09 · SECURITY BACKDOOR (CWE-502)",
+    title: "3. Hospital Security Hole",
+    plainTitle: "Loading AI model weights unsafely lets tampered files run hacker code",
+    plainExplain:
+      "Standard PyTorch checkpoints use Python's pickle format, which executes embedded code on load. Calling torch.load() without weights_only=True means a single poisoned pretrained weight file can take over a lab or hospital workstation.",
+    badCode:
+      "# BUG: Executes hidden arbitrary Python code inside .pth files!\nckpt = torch.load('pretrained_tumor_unet.pth')\nmodel.load_state_dict(ckpt)",
+    goodCode:
+      "# FIX: Restrict deserialization strictly to tensor weights (or safetensors)\nckpt = torch.load('pretrained_tumor_unet.pth', weights_only=True)\nmodel.load_state_dict(ckpt)",
+    badImpact: "Real GitHub Study: Found in 46 out of 50 (92%) flagship medical AI projects!",
+    goodImpact: "Zero performance cost — instantly blocks CWE-502 supply-chain attacks",
+    presetId: "bug_12_breast_us",
+  },
+  {
+    id: "gpu",
+    rule: "MSG-11 & MSG-12 · GPU CRASH & ENERGY WASTE",
+    title: "4. GPU Crash & 45% Power Waste",
+    plainTitle: "Retaining loss graphs crashes GPUs (452× RAM), and FP32 wastes electricity",
+    plainExplain:
+      "Adding a raw PyTorch loss tensor to an epoch total keeps the entire training history stuck in GPU memory until CUDA crashes. Meanwhile, running 32-bit FP32 training instead of Automatic Mixed Precision burns nearly double the GPU energy.",
+    badCode:
+      "# BUG: Keeps entire computation graph in GPU memory + runs slow FP32\nfor img, mask in loader:\n    loss = criterion(model(img), mask)\n    epoch_loss += loss           # <-- 452x VRAM leak -> CUDA OOM!",
+    goodCode:
+      "# FIX: Detach scalar with .item() + enable fast mixed precision (AMP)\nfor img, mask in loader:\n    with torch.amp.autocast('cuda'):\n        loss = criterion(model(img), mask)\n    epoch_loss += loss.item()    # <-- flat 8 MB VRAM & -45% energy!",
+    badImpact: "Measured on RTX 3050: VRAM explodes 7.9 MB → 3,567 MB (Crash at Batch 24)",
+    goodImpact: "1.82× faster training, −47.1% peak GPU memory, −45.0% electricity used",
+    presetId: "bug_01_brain_mri",
+  },
+];
+
 const $ = (id) => document.getElementById(id);
 
 function escapeHtml(s) {
@@ -632,16 +695,66 @@ function downloadBlob(content, filename, mime) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function switchMainTab(tabId) {
+  document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+  document.querySelectorAll(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabId}`));
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderSimpleStories(activeId = "leak") {
+  const tabsEl = $("storyTabs");
+  const stageEl = $("storyStage");
+  if (!tabsEl || !stageEl) return;
+
+  tabsEl.innerHTML = SIMPLE_STORIES.map(
+    (s) => `
+      <button class="ov-story-tab ${s.id === activeId ? "active" : ""}" data-story="${s.id}" type="button">
+        <div class="ov-st-tag">${escapeHtml(s.rule)}</div>
+        <div class="ov-st-title">${escapeHtml(s.title)}</div>
+      </button>`
+  ).join("");
+
+  tabsEl.querySelectorAll(".ov-story-tab").forEach((btn) => {
+    btn.addEventListener("click", () => renderSimpleStories(btn.dataset.story));
+  });
+
+  const cur = SIMPLE_STORIES.find((x) => x.id === activeId) || SIMPLE_STORIES[0];
+  stageEl.innerHTML = `
+    <div class="ov-story-summary">
+      <div>
+        <div style="font-size:17px;font-weight:900;color:var(--ink);">${escapeHtml(cur.plainTitle)}</div>
+        <p>${escapeHtml(cur.plainExplain)}</p>
+      </div>
+      <button class="btn btn-primary" type="button" id="tryStoryInAuditorBtn">Inspect Full Example in Live Auditor →</button>
+    </div>
+    <div class="ov-diff-grid">
+      <div class="ov-diff-box bad">
+        <div class="ov-diff-head"><span>❌ Buggy Medical AI Code (Silent Failure)</span><span>CI GATE: FAIL</span></div>
+        <pre class="ov-diff-code">${escapeHtml(cur.badCode)}</pre>
+        <div class="ov-diff-impact">${escapeHtml(cur.badImpact)}</div>
+      </div>
+      <div class="ov-diff-box good">
+        <div class="ov-diff-head"><span>✅ Fixed Code Recommended by MedSegGuard</span><span>CI GATE: PASS</span></div>
+        <pre class="ov-diff-code">${escapeHtml(cur.goodCode)}</pre>
+        <div class="ov-diff-impact">${escapeHtml(cur.goodImpact)}</div>
+      </div>
+    </div>`;
+
+  $("tryStoryInAuditorBtn")?.addEventListener("click", () => {
+    switchMainTab("auditor");
+    if (cur.presetId) selectPreset(cur.presetId, true);
+  });
+}
+
 function wireEvents() {
   // Main navigation tabs
   document.querySelectorAll(".tab-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      $(`tab-${btn.dataset.tab}`).classList.add("active");
-    });
+    btn.addEventListener("click", () => switchMainTab(btn.dataset.tab));
   });
+  document.querySelectorAll("[data-goto-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => switchMainTab(btn.dataset.gotoTab));
+  });
+  renderSimpleStories("leak");
 
   // Result subtabs
   document.querySelectorAll(".subtab").forEach((btn) => {

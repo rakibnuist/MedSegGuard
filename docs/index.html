@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MedSegGuard Live Studio — Clinical-AI Static–Dynamic &amp; Supply-Chain Auditor</title>
+  <title>MedSegGuard — Medical AI Code Safety Inspector</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D9488'/%3E%3Ctext x='50%25' y='54%25' text-anchor='middle' dominant-baseline='middle' font-family='monospace' font-weight='800' font-size='24' fill='white'%3EMSG%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -14,9 +15,9 @@
       <div class="brand">
         <div class="brand-mark">MSG</div>
         <div>
-          <div class="brand-eyebrow">NUIST · Computer Software Progress (2026) · Open-Source Research Artifact</div>
-          <h1>MedSegGuard Live Studio</h1>
-          <p>Static–Dynamic Program Analysis, Clinical Data-Leakage Auditing &amp; MedAIBOM Verification for PyTorch Medical Image Segmentation</p>
+          <div class="brand-eyebrow">NUIST · Open-Source Medical AI Safety Inspector</div>
+          <h1>MedSegGuard</h1>
+          <p>A plain-English safety checker that catches hidden clinical, security &amp; GPU bugs in medical imaging AI code</p>
         </div>
       </div>
 
@@ -37,20 +38,23 @@
 
   <nav class="nav-bar">
     <div class="nav-inner">
-      <button class="tab-btn active" data-tab="auditor">
-        Live Code Auditor <span class="tab-badge">12 Rules</span>
+      <button class="tab-btn active" data-tab="overview">
+        Simple Guide <span class="tab-badge">Start Here</span>
+      </button>
+      <button class="tab-btn" data-tab="auditor">
+        Live Code Auditor <span class="tab-badge">Try Live</span>
       </button>
       <button class="tab-btn" data-tab="oracle">
-        Dynamic Oracle &amp; Green Lab <span class="tab-badge">5 Probes + AMP</span>
-      </button>
-      <button class="tab-btn" data-tab="benchmarks">
-        Empirical Results &amp; Figures <span class="tab-badge">0.986 MCC</span>
+        Model Stress Test <span class="tab-badge">5 Checks</span>
       </button>
       <button class="tab-btn" data-tab="mining">
-        GitHub Mining Study <span class="tab-badge">50 Repos · 988K LOC</span>
+        50 GitHub Repos <span class="tab-badge">988K LOC</span>
+      </button>
+      <button class="tab-btn" data-tab="benchmarks">
+        Paper &amp; Charts <span class="tab-badge">0.986 MCC</span>
       </button>
       <button class="tab-btn" data-tab="catalog">
-        Defect Taxonomy <span class="tab-badge">MSG-01..12</span>
+        12 Safety Rules <span class="tab-badge">MSG-01..12</span>
       </button>
     </div>
   </nav>
@@ -61,8 +65,134 @@
       <span style="font-family:var(--mono);font-size:11px;font-weight:700;">Zero-Backend Static Hosting</span>
     </div>
 
+    <!-- ==================== TAB 0: SIMPLE OVERVIEW (START HERE) ==================== -->
+    <section id="tab-overview" class="tab-panel active">
+      <!-- Plain-English Hero Card -->
+      <div class="ov-hero">
+        <div class="ov-hero-left">
+          <div class="ov-pill">NO JARGON · UNDERSTAND THIS PROJECT IN 30 SECONDS</div>
+          <h2>Think of MedSegGuard as a <span>Safety Inspector</span> for Medical AI Code</h2>
+          <p>
+            Researchers build Python AI programs to find tumors, organs, and lesions in MRI, CT, and ultrasound scans.
+            Normal code checkers only catch typing mistakes — they miss <b>silent bugs</b> that never crash Python
+            but secretly ruin accuracy, open hospital security backdoors, or waste half of your GPU power.
+            <b>MedSegGuard</b> finds those invisible mistakes automatically and shows you how to fix them in seconds.
+          </p>
+          <div class="ov-cta-row">
+            <button class="btn btn-primary ov-cta-btn" type="button" data-goto-tab="auditor">Try the Live Code Auditor →</button>
+            <button class="btn ov-cta-ghost" type="button" data-goto-tab="mining">See Results on 50 Famous GitHub Projects</button>
+          </div>
+        </div>
+        <div class="ov-hero-stats">
+          <div class="ov-mini-stat">
+            <div class="ov-ms-num" style="color:#fda4af;">46 / 50</div>
+            <div class="ov-ms-lbl">Famous medical AI GitHub projects had a critical security hole</div>
+          </div>
+          <div class="ov-mini-stat">
+            <div class="ov-ms-num" style="color:#fcd34d;">−92%</div>
+            <div class="ov-ms-lbl">Tumor accuracy lost silently by one common math mistake (0 errors shown)</div>
+          </div>
+          <div class="ov-mini-stat">
+            <div class="ov-ms-num" style="color:#5eead4;">−45%</div>
+            <div class="ov-ms-lbl">GPU electricity &amp; memory saved by fixing one precision setting</div>
+          </div>
+          <div class="ov-mini-stat">
+            <div class="ov-ms-num" style="color:#93c5fd;">&lt; 2 ms</div>
+            <div class="ov-ms-lbl">Time MedSegGuard takes to inspect a file — right inside your browser</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-Step Visual How It Works -->
+      <div class="ov-section-head">
+        <h3>How MedSegGuard Works in 3 Simple Steps</h3>
+        <p>No complicated setup — paste any medical AI Python file and get an instant plain-English safety check.</p>
+      </div>
+      <div class="ov-steps-grid">
+        <div class="ov-step-card">
+          <div class="ov-step-num">1</div>
+          <h4>Reads Your Code (No GPU Needed)</h4>
+          <p>Instead of just searching keywords, it traces how your patient data, neural network layers, and model files flow line-by-line across <b>12 clinical safety rules</b>.</p>
+        </div>
+        <div class="ov-step-card">
+          <div class="ov-step-num" style="background:var(--indigo);">2</div>
+          <h4>Stress-Tests the Live AI Model</h4>
+          <p>Feeds real test images (flipped scans, blank healthy scans, extreme values) to catch hidden runtime bugs that static reading alone can miss — plus measures GPU power.</p>
+        </div>
+        <div class="ov-step-card">
+          <div class="ov-step-num" style="background:var(--emerald);">3</div>
+          <h4>Prints a 0–100 Safety Report</h4>
+          <p>Outputs a clear <b>PASS / FAIL</b> score, highlights the exact buggy lines with copy-paste fixes, and exports a shareable HTML report and AI ingredient list (MedAIBOM).</p>
+        </div>
+      </div>
+
+      <!-- Interactive Plain-English Bug Explorer (4 Real-Life Stories) -->
+      <div class="ov-section-head" style="margin-top:24px;">
+        <h3>4 Invisible Bugs Explained Simply (Click Any Story to See Before vs. After)</h3>
+        <p>Every number below was measured on real GPU hardware and across 50 public medical AI repositories.</p>
+      </div>
+
+      <div class="ov-story-card card">
+        <div id="storyTabs" class="ov-story-tabs"></div>
+        <div id="storyStage" class="ov-story-stage"></div>
+      </div>
+
+      <!-- Plain-English 50-Repo GitHub Study Snapshot -->
+      <div class="ov-section-head" style="margin-top:24px;">
+        <h3>What We Found When We Scanned 50 Famous Medical AI Projects on GitHub</h3>
+        <p>We checked <b>988,371 lines of real code</b> across top projects like <code>nnUNet</code>, <code>MONAI</code>, <code>TotalSegmentator</code>, <code>Cellpose</code>, <code>TransUNet</code>, and <code>MedSAM2</code>.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="card" style="padding:18px 20px;">
+          <div class="section-label" style="margin-bottom:12px;">Most Common Real-World Issues Found Across 50 Top Repositories</div>
+          <div class="ov-bar-list">
+            <div class="ov-bar-item">
+              <div class="ov-bar-top"><span><b>Unsafe Model Loading</b> (<code>torch.load</code> security hole)</span><b style="color:var(--crimson);">92% (46 / 50)</b></div>
+              <div class="ov-bar-track"><div class="ov-bar-fill" style="width:92%;background:var(--crimson);"></div></div>
+            </div>
+            <div class="ov-bar-item">
+              <div class="ov-bar-top"><span><b>Wasted GPU Energy</b> (runs FP32 without mixed precision)</span><b style="color:var(--teal);">70% (35 / 50)</b></div>
+              <div class="ov-bar-track"><div class="ov-bar-fill" style="width:70%;background:var(--teal);"></div></div>
+            </div>
+            <div class="ov-bar-item">
+              <div class="ov-bar-top"><span><b>Unreproducible Training</b> (missing random seed pinning)</span><b style="color:var(--indigo);">58% (29 / 50)</b></div>
+              <div class="ov-bar-track"><div class="ov-bar-fill" style="width:58%;background:var(--indigo);"></div></div>
+            </div>
+            <div class="ov-bar-item">
+              <div class="ov-bar-top"><span><b>Empty-Scan Math Crash</b> (Dice/IoU divides by zero)</span><b style="color:var(--amber);">28% (14 / 50)</b></div>
+              <div class="ov-bar-track"><div class="ov-bar-fill" style="width:28%;background:var(--amber);"></div></div>
+            </div>
+            <div class="ov-bar-item">
+              <div class="ov-bar-top"><span><b>Completely Clean Projects</b> (zero warnings across all 12 rules)</span><b style="color:var(--emerald);">6% (3 / 50)</b></div>
+              <div class="ov-bar-track"><div class="ov-bar-fill" style="width:6%;background:var(--emerald);"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="padding:18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+          <div>
+            <div class="section-label" style="margin-bottom:10px;">3 Big Takeaways Anyone Can Remember</div>
+            <div class="ov-takeaway">
+              <b>1. Popularity ≠ Safety:</b> Even 9,000-star flagship tools used worldwide still load model checkpoints unsafely. Star count had zero correlation with safety.
+            </div>
+            <div class="ov-takeaway">
+              <b>2. Newer AI Repos Added New Risks:</b> 2023–2026 foundation-model repos (SAM/Mamba) download unpinned remote models from Hugging Face / Torch Hub <b>6.5× more often</b> than older projects.
+            </div>
+            <div class="ov-takeaway">
+              <b>3. Tested &amp; Hardened on Real Code:</b> By manually checking 160 real alerts from GitHub, we upgraded MedSegGuard from <code>55.0%</code> → <b><code>81.2%</code> real-world accuracy</b> and removed 31% false alarms.
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" type="button" data-goto-tab="auditor">Try Auditing Real Code Now →</button>
+            <button class="btn" type="button" data-goto-tab="mining">Browse All 50 Repositories</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ==================== TAB 1: LIVE CODE AUDITOR ==================== -->
-    <section id="tab-auditor" class="tab-panel active">
+    <section id="tab-auditor" class="tab-panel">
       <div class="preset-bar">
         <div class="preset-header">
           <span class="section-label">Load Curated MedSegBench-SE Clinical Pipelines or Upload Your Own .py File</span>
@@ -343,7 +473,7 @@
 
   <footer>
     <div>
-      <b>MedSegGuard v1.0</b> · Abdullah Al Rakib (杜广志) · School of Computer Science, Nanjing University of Information Science &amp; Technology (NUIST) · <code>202651200012@nuist.edu.cn</code>
+      <b>MedSegGuard v1.1</b> · Abdullah Al Rakib (杜广志) · School of Computer Science, Nanjing University of Information Science &amp; Technology (NUIST) · <code>202651200012@nuist.edu.cn</code>
     </div>
     <div>
       Run locally with PyTorch GPU Oracle: <code>python -m medsegguard serve</code> ·
