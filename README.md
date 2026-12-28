@@ -8,7 +8,8 @@
 **Static–Dynamic Program Analysis, Clinical Data-Leakage Auditing, and Supply-Chain Verification for PyTorch Medical Image Segmentation Pipelines**
 
 - **Live Interactive Web Studio (Zero-Install):** [https://rakibnuist.github.io/MedSegGuard/](https://rakibnuist.github.io/MedSegGuard/) *(runs the exact unmodified `medsegguard` Python AST + Dataflow engine live in your browser via Pyodide WebAssembly)*
-- **10-Page IEEE Final Report (PDF):** [`report/MedSegGuard_Final_Course_Report.pdf`](report/MedSegGuard_Final_Course_Report.pdf)
+- **Official NUIST Course Report (PDF & Editable DOCX):** [`NUIST_Computer_Software_Progress_Course_Report_202651200012_Abdullah_Al_Rakib.pdf`](report/NUIST_Computer_Software_Progress_Course_Report_202651200012_Abdullah_Al_Rakib.pdf) | [`.docx`](report/NUIST_Computer_Software_Progress_Course_Report_202651200012_Abdullah_Al_Rakib.docx)
+- **Compact IEEE-Style Summary Paper (PDF):** [`report/MedSegGuard_Final_Course_Report.pdf`](report/MedSegGuard_Final_Course_Report.pdf)
 - **Author:** Abdullah Al Rakib (杜广志), PhD Researcher (ID: `202651200012`)
 - **Affiliation:** School of Computer Science, Nanjing University of Information Science & Technology (NUIST), Nanjing, China
 - **Contact:** `202651200012@nuist.edu.cn`

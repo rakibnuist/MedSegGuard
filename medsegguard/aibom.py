@@ -14,6 +14,8 @@ from typing import Dict, List, Optional, Tuple
 
 from .rules import Finding, RULES
 
+TOOL_VERSION = "1.1.0"
+
 
 def _extract_imports_and_models_from_source(source: str, filename: str) -> Tuple[List[str], List[str]]:
     imports = set()
@@ -82,7 +84,7 @@ def _build_aibom_dict(
     return {
         "bomFormat": "MedAIBOM-CycloneDX-Lite",
         "specVersion": "1.0",
-        "tool": {"name": "MedSegGuard", "version": "1.0.0"},
+        "tool": {"name": "MedSegGuard", "version": TOOL_VERSION},
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "target": target_label,
         "summary": {

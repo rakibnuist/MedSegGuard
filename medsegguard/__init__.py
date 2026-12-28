@@ -2,7 +2,7 @@
 and Supply-Chain Verification for PyTorch Medical Image Segmentation Pipelines.
 """
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 from .rules import RULES, RuleSpec, Finding
 from .static_analyzer import analyze_source, analyze_file, analyze_directory

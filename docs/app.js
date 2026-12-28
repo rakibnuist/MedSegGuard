@@ -481,8 +481,8 @@ async function runOracleDemo() {
           total_checks: checks.length,
           overall_status: checks.every((c) => c.passed) ? "PASS" : "FAIL",
           checks,
-          green_fp32: gpu.green_profiling?.res_256_fp32,
-          green_amp: gpu.green_profiling?.res_256_amp,
+          green_fp32: (gpu.green_profiling_msg12 || gpu.green_profiling)?.res_256_fp32,
+          green_amp: (gpu.green_profiling_msg12 || gpu.green_profiling)?.res_256_amp,
         },
         false
       );

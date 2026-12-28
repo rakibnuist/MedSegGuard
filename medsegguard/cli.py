@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 from typing import List
 
+from . import __version__
 from .static_analyzer import analyze_file, analyze_directory
 from .aibom import generate_med_aibom, render_html_report
 
@@ -57,7 +58,7 @@ def main(argv: List[str] | None = None) -> int:
     aibom = generate_med_aibom(target, findings)
     s = aibom["summary"]
 
-    print(f"=== MedSegGuard v1.0 Audit ({args.mode}) ===")
+    print(f"=== MedSegGuard v{__version__} Audit ({args.mode}) ===")
     print(f"Target       : {target}")
     print(f"Files Scanned: {s['files_scanned']} | Total Findings: {s['total_findings']}")
     print(f"Severity     : {s['severity_breakdown']}")
