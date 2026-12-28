@@ -24,9 +24,10 @@ METADATA = {
         "and Empirical GitHub Mining of PyTorch Medical Image Segmentation Pipelines"
     ),
     "short_title": "MedSegGuard: Hybrid Static–Dynamic Verification for Medical Segmentation",
-    "school": "School of Computer Science",
+    "school": "School of Computer Science & School of Software",
     "affiliation_full": (
-        "School of Computer Science, Nanjing University of Information Science & Technology, "
+        "School of Computer Science & School of Software, "
+        "Nanjing University of Information Science & Technology, "
         "Jiangsu Nanjing 210044"
     ),
     "major": "Computer Application Technology",

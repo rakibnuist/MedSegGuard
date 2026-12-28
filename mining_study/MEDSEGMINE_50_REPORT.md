@@ -1,7 +1,7 @@
 # MedSegMine-50: Large-Scale Empirical GitHub Mining Study of Silent Clinical-AI Defects in Open-Source Medical Image Segmentation
 
 - **Author:** Abdullah Al Rakib (杜广志), PhD Researcher (ID: `202651200012`)
-- **Affiliation:** School of Computer Science, Nanjing University of Information Science & Technology (NUIST), Nanjing, China
+- **Affiliation:** School of Computer Science & School of Software, Nanjing University of Information Science & Technology (NUIST), Nanjing, China
 - **Tool Version Evaluated:** `MedSegGuard v1.0` (initial deployment) → `MedSegGuard v1.1` (empirically hardened)
 - **Live Interactive Explorer:** https://rakibnuist.github.io/MedSegGuard/
 - **Replication Scripts & Raw Data:**

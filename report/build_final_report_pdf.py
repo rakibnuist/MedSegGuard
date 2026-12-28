@@ -333,7 +333,7 @@ def build_html() -> str:
   <div class="venue-tag">PROGRESS IN COMPUTER SOFTWARE (2026) · WEEK 16 FINAL MINI-RESEARCH PROJECT REPORT</div>
   <div class="paper-title">MedSegGuard: Static–Dynamic Program Analysis, Clinical Data-Leakage Auditing, and Supply-Chain Verification for PyTorch Medical Image Segmentation Pipelines</div>
   <div class="author-block"><b>Abdullah Al Rakib</b> (杜广志) &nbsp;·&nbsp; PhD Student ID: <code>202651200012</code></div>
-  <div class="affil">School of Computer Science, Nanjing University of Information Science &amp; Technology (NUIST), Nanjing, China<br/>
+  <div class="affil">School of Computer Science &amp; School of Software, Nanjing University of Information Science &amp; Technology (NUIST), Nanjing, China<br/>
   Email: <code>202651200012@nuist.edu.cn</code> &nbsp;·&nbsp; Course: <i>Progress in Computer Software</i> (Instructor Seminar, 2026)</div>
 </div>
 

@@ -11,7 +11,7 @@
 - **Official NUIST Course Report (PDF & Editable DOCX):** [`NUIST_Computer_Software_Progress_Course_Report_202651200012_Abdullah_Al_Rakib.pdf`](report/NUIST_Computer_Software_Progress_Course_Report_202651200012_Abdullah_Al_Rakib.pdf) | [`.docx`](report/NUIST_Computer_Software_Progress_Course_Report_202651200012_Abdullah_Al_Rakib.docx)
 - **Compact IEEE-Style Summary Paper (PDF):** [`report/MedSegGuard_Final_Course_Report.pdf`](report/MedSegGuard_Final_Course_Report.pdf)
 - **Author:** Abdullah Al Rakib (杜广志), PhD Researcher (ID: `202651200012`)
-- **Affiliation:** School of Computer Science, Nanjing University of Information Science & Technology (NUIST), Nanjing, China
+- **Affiliation:** School of Computer Science & School of Software, Nanjing University of Information Science & Technology (NUIST), Nanjing, China
 - **Contact:** `202651200012@nuist.edu.cn`
 
 ---

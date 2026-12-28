@@ -255,6 +255,10 @@ def build_pdf(
     text-align: left;
     padding-left: 6pt;
   }}
+  .cover-meta-tbl td.val.school-val {{
+    font-size: 11.5pt;
+    line-height: 1.3;
+  }}
   .cover-date {{
     margin-top: auto;
     padding-top: 20mm;
@@ -505,7 +509,7 @@ def build_pdf(
 
     <table class="cover-meta-tbl">
       <tr><td class="lbl lbl-top">Title:</td><td class="val title-val">{esc(METADATA["title"])}</td></tr>
-      <tr><td class="lbl">School:</td><td class="val">{esc(METADATA["school"])}</td></tr>
+      <tr><td class="lbl">School:</td><td class="val school-val">{esc(METADATA["school"])}</td></tr>
       <tr><td class="lbl">Major:</td><td class="val">{esc(METADATA["major"])}</td></tr>
       <tr><td class="lbl">Name:</td><td class="val">{esc(METADATA["name_full"])}</td></tr>
       <tr><td class="lbl">Student ID:</td><td class="val">{esc(METADATA["student_id"])}</td></tr>
@@ -779,7 +783,7 @@ def build_docx(
         p1.alignment = WD_ALIGN_PARAGRAPH.LEFT if lbl == "Title:" else WD_ALIGN_PARAGRAPH.CENTER
         p1.paragraph_format.line_spacing = 1.25
         p1.paragraph_format.space_after = Pt(0)
-        _set_run_font(p1.add_run(val), "Times New Roman", 11.5 if lbl == "Title:" else 13.5)
+        _set_run_font(p1.add_run(val), "Times New Roman", 11.5 if lbl in ("Title:", "School:") else 13.5)
 
     p_d = doc.add_paragraph()
     p_d.alignment = WD_ALIGN_PARAGRAPH.CENTER
