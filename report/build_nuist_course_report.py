@@ -404,7 +404,7 @@ def build_pdf(
     margin-bottom: 3.5pt;
   }}
 
-  /* Tables (Three-line Academic Booktabs Style) */
+  /* Tables (Pure Classic LaTeX Booktabs Style — Zero Pastel Shading) */
   .tbl-wrap {{
     margin: 9pt 0 10pt 0;
     break-inside: avoid;
@@ -421,8 +421,8 @@ def build_pdf(
     border-collapse: collapse;
     font-size: 8.6pt;
     line-height: 1.22;
-    border-top: 1.3pt solid #000000;
-    border-bottom: 1.3pt solid #000000;
+    border-top: 1.2pt solid #000000;
+    border-bottom: 1.2pt solid #000000;
   }}
   table.acad-tbl thead {{
     display: table-header-group;
@@ -431,23 +431,24 @@ def build_pdf(
     font-weight: 700;
     text-align: left;
     padding: 4pt 4.5pt;
-    border-bottom: 0.8pt solid #000000;
-    background: #F4F6FA;
+    border-bottom: 0.7pt solid #000000;
+    background: #FFFFFF;
   }}
   table.acad-tbl td {{
-    padding: 3.5pt 4.5pt;
+    padding: 3.4pt 4.5pt;
     vertical-align: top;
-    border-bottom: 0.35pt solid #D8DEE9;
+    border-bottom: 0.25pt solid #E6E6E6;
+    background: #FFFFFF;
   }}
   table.acad-tbl tbody tr:last-child td {{
     border-bottom: none;
   }}
   table.acad-tbl tr.hl-row td {{
     font-weight: 700;
-    background: #EEF7F5;
+    background: #FFFFFF;
   }}
 
-  /* Figures */
+  /* Figures (Clean Unbordered LaTeX Presentation) */
   figure.fig-wrap {{
     margin: 9pt 0 11pt 0;
     text-align: center;
@@ -455,18 +456,18 @@ def build_pdf(
     page-break-inside: avoid;
   }}
   figure.fig-wrap img {{
-    max-width: 97%;
+    max-width: 98%;
     max-height: 108mm;
     width: auto;
     height: auto;
-    border: 0.4pt solid #CBD5E1;
+    border: none;
   }}
   figure.fig-wrap figcaption {{
     font-size: 9.5pt;
     line-height: 1.25;
     text-align: justify;
     margin-top: 4pt;
-    padding: 0 4mm;
+    padding: 0 3mm;
   }}
 
   /* References */
@@ -479,23 +480,25 @@ def build_pdf(
     margin: 0 0 3.5pt 0;
   }}
 
-  /* Appendix A Source Codes */
+  /* Appendix A Source Codes (Classic LaTeX listings Style — Pure White, Thin Rules) */
   .page-break {{
     page-break-before: always;
     break-before: page;
   }}
   pre.code-listing {{
-    font-family: "DejaVu Sans Mono", "Courier New", monospace;
-    font-size: 6.8pt;
+    font-family: "Courier New", "DejaVu Sans Mono", monospace;
+    font-size: 6.9pt;
     line-height: 1.2;
-    background: #F8FAFC;
-    border: 0.6pt solid #CBD5E1;
-    border-left: 2.5pt solid #1E293B;
-    padding: 6pt 7pt;
+    background: #FFFFFF;
+    border-top: 0.75pt solid #222222;
+    border-bottom: 0.75pt solid #222222;
+    border-left: none;
+    border-right: none;
+    padding: 5.5pt 2pt;
     margin: 4pt 0 10pt 0;
     white-space: pre-wrap;
     word-break: break-word;
-    color: #0F172A;
+    color: #111111;
   }}
 </style>
 </head>
@@ -928,11 +931,10 @@ def build_docx(
                 for ci, htxt in enumerate(blk["headers"]):
                     cell = hdr_row.cells[ci]
                     cell.width = Cm(col_cms[ci])
-                    _set_cell_shading(cell, "F4F6FA")
                     _set_cell_borders(
                         cell,
-                        top={"val": "single", "sz": 12, "color": "000000"},
-                        bottom={"val": "single", "sz": 8, "color": "000000"},
+                        top={"val": "single", "sz": 10, "color": "000000"},
+                        bottom={"val": "single", "sz": 6, "color": "000000"},
                         left={"val": "none"},
                         right={"val": "none"},
                     )
@@ -949,12 +951,10 @@ def build_docx(
                     for ci, val in enumerate(rdata):
                         cell = row.cells[ci]
                         cell.width = Cm(col_cms[ci])
-                        if is_hl:
-                            _set_cell_shading(cell, "EEF7F5")
                         _set_cell_borders(
                             cell,
                             top={"val": "none"},
-                            bottom={"val": "single", "sz": 12, "color": "000000"} if is_last else {"val": "single", "sz": 4, "color": "D8DEE9"},
+                            bottom={"val": "single", "sz": 10, "color": "000000"} if is_last else {"val": "single", "sz": 2, "color": "E6E6E6"},
                             left={"val": "none"},
                             right={"val": "none"},
                         )
@@ -1014,19 +1014,18 @@ def build_docx(
         ctbl.autofit = False
         cell = ctbl.rows[0].cells[0]
         cell.width = Cm(content_w_cm)
-        _set_cell_shading(cell, "F8FAFC")
         _set_cell_borders(
             cell,
-            top={"val": "single", "sz": 4, "color": "CBD5E1"},
-            bottom={"val": "single", "sz": 4, "color": "CBD5E1"},
-            left={"val": "single", "sz": 18, "color": "1E293B"},
-            right={"val": "single", "sz": 4, "color": "CBD5E1"},
+            top={"val": "single", "sz": 6, "color": "222222"},
+            bottom={"val": "single", "sz": 6, "color": "222222"},
+            left={"val": "none"},
+            right={"val": "none"},
         )
-        _set_cell_margins(cell, top=60, bottom=60, left=90, right=80)
+        _set_cell_margins(cell, top=55, bottom=55, left=20, right=20)
         p = cell.paragraphs[0]
         p.paragraph_format.line_spacing = 1.15
         p.paragraph_format.space_after = Pt(0)
-        _set_run_font(p.add_run(numbered), "Courier New", 6.8, color=(15, 23, 42))
+        _set_run_font(p.add_run(numbered), "Courier New", 6.9, color=(17, 17, 17))
 
     doc.save(str(OUT_DOCX))
     print(f"SUCCESS: Built NUIST Course Report DOCX -> {OUT_DOCX} ({OUT_DOCX.stat().st_size / 1024:.1f} KB)")
